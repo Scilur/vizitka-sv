@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   'use strict';
 
   var STORAGE_KEY = 'lang';
@@ -9,7 +9,7 @@
       'doc.title': 'Олена Квітка — QA Automation & AI',
       'doc.desc': 'Олена Квітка — QA-автоматизатор, консультант з AI-автоматизації бізнесу. Туризм і фінанси.',
       'name': 'Олена Квітка',
-      'skip': 'Перейти до змісту',
+      'skip': 'Перейти до змісту', 'photo.label': 'Місце для фото', 'photo.cap': 'Місце для фото',
       'nav.label': 'Основна навігація', 'lang.label': 'Мова',
       'nav.about': 'Про мене', 'nav.services': 'Послуги', 'nav.projects': 'Проєкти', 'nav.contacts': 'Контакти',
       'hero.eyebrow': 'QA Automation · AI-консалтинг',
@@ -41,7 +41,7 @@
       'doc.title': 'Olena Kvitka — QA Automation & AI',
       'doc.desc': 'Olena Kvitka — QA automation engineer and AI business automation consultant. Travel and finance.',
       'name': 'Olena Kvitka',
-      'skip': 'Skip to content',
+      'skip': 'Skip to content', 'photo.label': 'Photo placeholder', 'photo.cap': 'Photo placeholder',
       'nav.label': 'Main navigation', 'lang.label': 'Language',
       'nav.about': 'About', 'nav.services': 'Services', 'nav.projects': 'Projects', 'nav.contacts': 'Contact',
       'hero.eyebrow': 'QA Automation · AI Consulting',
@@ -108,3 +108,4 @@
   var initial = stored();
   apply(dict[initial] ? initial : DEFAULT_LANG);
 })();
+
