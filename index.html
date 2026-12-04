@@ -55,7 +55,7 @@
         <h2 id="about-title" data-i18n="about.title">Про мене</h2>
         <p data-i18n="about.p1">Мені 40. Сім років тому я прийшла в IT як тестувальниця веб- і мобільних застосунків, потім виросла до QA-автоматизаторки. Сьогодні я будую автотести та допомагаю компаніям впроваджувати AI-автоматизацію у процеси.</p>
         <p data-i18n="about.p2">Моя основна експертиза — туристичний і фінансовий сектори: бронювання, платежі, інтеграції з партнерами, комплаєнс.</p>
-        <div class="floral">
+        <div class="floral"><img class="floral-ico" src="assets/petals.svg" alt="" width="56" height="56">
           <h3 data-i18n="about.floral.title">Поза роботою: флористика</h3>
           <p data-i18n="about.floral.text">Створюю інсталяції з живих квітів — від весільних арок до сезонних вітрин. Це мій спосіб бачити красу в деталях, так само як і в коді.</p>
         </div>
@@ -66,10 +66,10 @@
       <div class="container">
         <h2 id="services-title" data-i18n="services.title">Послуги</h2>
         <ul class="cards">
-          <li class="card"><h3 data-i18n="services.1.t">Автоматизація тестування</h3><p data-i18n="services.1.d">UI та API автотести (Playwright, Selenium, Appium), інтеграція в CI/CD.</p></li>
-          <li class="card"><h3 data-i18n="services.2.t">QA-аудит і стратегія</h3><p data-i18n="services.2.d">Оцінка процесів якості, план тестування, метрики та дорожня карта.</p></li>
-          <li class="card"><h3 data-i18n="services.3.t">AI-автоматизація бізнесу</h3><p data-i18n="services.3.d">Чат-боти, обробка документів та рутинних запитів за допомогою LLM.</p></li>
-          <li class="card"><h3 data-i18n="services.4.t">Консультації та навчання</h3><p data-i18n="services.4.d">Менторство для команд і воркшопи з автоматизації та AI-інструментів.</p></li>
+          <li class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/></svg><h3 data-i18n="services.1.t">Автоматизація тестування</h3><p data-i18n="services.1.d">UI та API автотести (Playwright, Selenium, Appium), інтеграція в CI/CD.</p></li>
+          <li class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/></svg><h3 data-i18n="services.2.t">QA-аудит і стратегія</h3><p data-i18n="services.2.d">Оцінка процесів якості, план тестування, метрики та дорожня карта.</p></li>
+          <li class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/></svg><h3 data-i18n="services.3.t">AI-автоматизація бізнесу</h3><p data-i18n="services.3.d">Чат-боти, обробка документів та рутинних запитів за допомогою LLM.</p></li>
+          <li class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 11v5c3 2.5 7 2.5 10 0v-5"/></svg><h3 data-i18n="services.4.t">Консультації та навчання</h3><p data-i18n="services.4.d">Менторство для команд і воркшопи з автоматизації та AI-інструментів.</p></li>
         </ul>
       </div>
     </section>
@@ -79,31 +79,31 @@
         <h2 id="projects-title" data-i18n="projects.title">Проєкти</h2>
         <p class="note" data-i18n="projects.note">Назви та дані вигадані — це макет.</p>
         <ol class="projects">
-          <li class="project">
+          <li class="project"><span class="num" aria-hidden="true">01</span>
             <span class="tag" data-i18n="p.industry.travel">Туризм</span>
             <h3>SkyJoy Booking</h3>
             <p class="meta"><span data-i18n="p1.dur">18 місяців</span> · <span class="status done" data-i18n="status.done">Завершено</span></p>
             <p data-i18n="p1.d">Автотести мобільного застосунку бронювання авіаквитків (iOS/Android). Результат: час регресії зменшено з 3 днів до 3 годин.</p>
           </li>
-          <li class="project">
+          <li class="project"><span class="num" aria-hidden="true">02</span>
             <span class="tag" data-i18n="p.industry.fin">Фінанси</span>
             <h3>PayLeaf</h3>
             <p class="meta"><span data-i18n="p2.dur">2 роки</span> · <span class="status done" data-i18n="status.done">Завершено</span></p>
             <p data-i18n="p2.d">Фреймворк API-тестів для платіжного шлюзу. Результат: покриття критичних сценаріїв 92%, на 40% менше дефектів у продакшені.</p>
           </li>
-          <li class="project">
+          <li class="project"><span class="num" aria-hidden="true">03</span>
             <span class="tag" data-i18n="p.industry.travel">Туризм</span>
             <h3>TourNest CRM</h3>
             <p class="meta"><span data-i18n="p3.dur">10 місяців</span> · <span class="status done" data-i18n="status.done">Завершено</span></p>
             <p data-i18n="p3.d">Автоматизація тестування інтеграцій з готельними партнерами. Результат: стабільні нічні прогони та швидкий пошук збоїв у партнерів.</p>
           </li>
-          <li class="project">
+          <li class="project"><span class="num" aria-hidden="true">04</span>
             <span class="tag" data-i18n="p.industry.fin">Фінанси</span>
             <h3>FinPulse Bank App</h3>
             <p class="meta"><span data-i18n="p4.dur">6 місяців</span> · <span class="status done" data-i18n="status.done">Завершено</span></p>
             <p data-i18n="p4.d">Тестування мобільного банкінгу та e2e-автоматизація переказів. Результат: реліз без критичних дефектів двічі поспіль.</p>
           </li>
-          <li class="project current">
+          <li class="project current"><span class="num" aria-hidden="true">05</span>
             <span class="tag" data-i18n="p.industry.both">Туризм · Фінанси</span>
             <h3>TravelMind AI</h3>
             <p class="meta"><span data-i18n="p5.dur">з 2024, триває</span> · <span class="status active" data-i18n="status.active">Поточний</span></p>
@@ -134,5 +134,6 @@
   <script src="js/i18n.js"></script>
 </body>
 </html>
+
 
 
