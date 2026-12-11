@@ -1,0 +1,441 @@
+{
+  "site": {
+    "meta": {
+      "version": "3.0.0",
+      "defaultLanguage": "uk",
+      "languageStorageKey": "lang",
+      "languages": [
+        { "code": "uk", "label": "UK", "htmlLang": "uk" },
+        { "code": "en", "label": "EN", "htmlLang": "en" }
+      ],
+      "seo": {
+        "title": {
+          "uk": "Олена Квітка — QA Automation & AI",
+          "en": "Olena Kvitka — QA Automation & AI"
+        },
+        "description": {
+          "uk": "Олена Квітка — QA-автоматизатор, консультант з AI-автоматизації бізнесу. Туризм і фінанси.",
+          "en": "Olena Kvitka — QA automation engineer and AI business automation consultant. Travel and finance."
+        },
+        "themeColor": "#0d271c",
+        "favicon": "assets/flower.svg"
+      },
+      "a11y": {
+        "navLabel": { "uk": "Основна навігація", "en": "Main navigation" },
+        "languageGroupLabel": { "uk": "Мова", "en": "Language" },
+        "stackPanelLabel": { "uk": "Інструменти та стек", "en": "Tools and stack" },
+        "photoLabel": { "uk": "Місце для фото", "en": "Photo placeholder" }
+      }
+    },
+    "brand": {
+      "href": "#top",
+      "mark": { "uk": "ОК", "en": "OK" },
+      "name": { "uk": "Олена Квітка", "en": "Olena Kvitka" }
+    },
+    "chrome": {
+      "skipLink": {
+        "href": "#main",
+        "label": { "uk": "Перейти до змісту", "en": "Skip to content" }
+      },
+      "progress": { "enabled": true }
+    },
+    "sections": [
+      {
+        "type": "hero",
+        "id": "top",
+        "titleId": "hero-title",
+        "status": {
+          "live": true,
+          "label": { "uk": "Відкрита до нових проєктів", "en": "Open to new projects" }
+        },
+        "eyebrow": { "uk": "QA Automation · AI-консалтинг", "en": "QA Automation · AI Consulting" },
+        "title": { "$ref": "site.brand.name" },
+        "lead": {
+          "uk": "Роблю софт надійним, а бізнес — швидшим: автоматичне тестування та AI-автоматизація для туризму й фінансів.",
+          "en": "I make software reliable and businesses faster: test automation and AI automation for travel and finance."
+        },
+        "quickStack": ["Playwright", "Python", "CI/CD", "LLM"],
+        "actions": [
+          {
+            "label": { "uk": "Зв’язатися", "en": "Get in touch" },
+            "href": "#contacts",
+            "variant": "primary"
+          },
+          {
+            "label": { "uk": "Мої проєкти", "en": "My projects" },
+            "href": "#projects",
+            "variant": "ghost"
+          }
+        ],
+        "portrait": {
+          "rings": 2,
+          "ariaLabel": { "$ref": "site.meta.a11y.photoLabel" },
+          "caption": { "uk": "Місце для фото", "en": "Photo placeholder" },
+          "placeholderIcon": "portrait",
+          "chips": [
+            { "slot": 1, "label": "Playwright", "dot": true },
+            { "slot": 2, "label": "LLM", "dot": true },
+            { "slot": 3, "label": "CI/CD", "dot": true }
+          ]
+        },
+        "ticker": {
+          "durationSeconds": 42,
+          "items": [
+            "Playwright",
+            "Selenium",
+            "Appium",
+            "Python",
+            "REST API",
+            "GraphQL",
+            "SQL",
+            "GitHub Actions",
+            "Docker",
+            "LLM",
+            "RAG",
+            "CI/CD"
+          ]
+        }
+      },
+      {
+        "type": "about",
+        "id": "about",
+        "nav": { "uk": "Про мене", "en": "About" },
+        "kicker": { "num": 1, "label": { "uk": "Профіль", "en": "Profile" } },
+        "title": { "uk": "Про мене", "en": "About me" },
+        "body": {
+          "lead": {
+            "uk": "Мені 40. Сім років тому я прийшла в IT як тестувальниця веб- і мобільних застосунків, потім виросла до QA-автоматизаторки. Сьогодні я будую автотести та допомагаю компаніям впроваджувати AI-автоматизацію у процеси.",
+            "en": "I’m 40. Seven years ago I started in IT as a web and mobile app tester, then grew into a QA automation engineer. Today I build automated tests and help companies adopt AI automation in their processes."
+          },
+          "paragraphs": [
+            {
+              "uk": "Моя основна експертиза — туристичний і фінансовий сектори: бронювання, платежі, інтеграції з партнерами, комплаєнс.",
+              "en": "My core expertise is the travel and finance sectors: bookings, payments, partner integrations, compliance."
+            }
+          ]
+        },
+        "floral": {
+          "image": "assets/petals.svg",
+          "imageSize": { "width": 46, "height": 46 },
+          "title": { "uk": "Поза роботою: флористика", "en": "Off the clock: floristry" },
+          "text": {
+            "uk": "Створюю інсталяції з живих квітів — від весільних арок до сезонних вітрин. Це мій спосіб бачити красу в деталях, так само як і в коді.",
+            "en": "I create installations from fresh flowers — from wedding arches to seasonal window displays. It’s my way of seeing beauty in details, just like in code."
+          }
+        },
+        "aside": {
+          "title": { "uk": "Стек", "en": "Stack" },
+          "groups": [
+            {
+              "key": { "uk": "UI/API", "en": "UI/API" },
+              "tools": ["Playwright", "Selenium", "Appium"]
+            },
+            {
+              "key": { "uk": "Код", "en": "Code" },
+              "tools": ["Python", "TypeScript", "SQL"]
+            },
+            {
+              "key": { "uk": "Дані", "en": "Data" },
+              "tools": ["REST", "GraphQL", "Postman"]
+            },
+            {
+              "key": { "uk": "Процес", "en": "Process" },
+              "tools": ["Git", "Actions", "Docker"]
+            },
+            {
+              "key": { "uk": "AI", "en": "AI" },
+              "tools": ["LLM API", "RAG", { "uk": "агенти", "en": "agents" }]
+            }
+          ]
+        }
+      },
+      {
+        "type": "services",
+        "id": "services",
+        "tone": "rose",
+        "nav": { "uk": "Послуги", "en": "Services" },
+        "kicker": { "num": 2, "label": { "uk": "Послуги", "en": "Services" } },
+        "title": { "uk": "Послуги", "en": "Services" },
+        "items": [
+          {
+            "num": 1,
+            "icon": "beaker",
+            "title": { "uk": "Автоматизація тестування", "en": "Test automation" },
+            "text": {
+              "uk": "UI та API автотести (Playwright, Selenium, Appium), інтеграція в CI/CD.",
+              "en": "UI and API automated tests (Playwright, Selenium, Appium), CI/CD integration."
+            },
+            "tags": ["Playwright", "Appium", "CI/CD"]
+          },
+          {
+            "num": 2,
+            "icon": "checkFrame",
+            "title": { "uk": "QA-аудит і стратегія", "en": "QA audit & strategy" },
+            "text": {
+              "uk": "Оцінка процесів якості, план тестування, метрики та дорожня карта.",
+              "en": "Quality process assessment, test plan, metrics and roadmap."
+            },
+            "tags": [
+              { "uk": "Метрики", "en": "Metrics" },
+              { "uk": "Roadmap", "en": "Roadmap" }
+            ]
+          },
+          {
+            "num": 3,
+            "icon": "bot",
+            "title": { "uk": "AI-автоматизація бізнесу", "en": "AI business automation" },
+            "text": {
+              "uk": "Чат-боти, обробка документів та рутинних запитів за допомогою LLM.",
+              "en": "Chatbots, document and routine request processing with LLMs."
+            },
+            "tags": ["LLM", "RAG"]
+          },
+          {
+            "num": 4,
+            "icon": "cap",
+            "title": { "uk": "Консультації та навчання", "en": "Consulting & training" },
+            "text": {
+              "uk": "Менторство для команд і воркшопи з автоматизації та AI-інструментів.",
+              "en": "Team mentoring and workshops on automation and AI tools."
+            },
+            "tags": [
+              { "uk": "Воркшопи", "en": "Workshops" },
+              { "uk": "Менторство", "en": "Mentoring" }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "projects",
+        "id": "projects",
+        "nav": { "uk": "Проєкти", "en": "Projects" },
+        "kicker": { "num": 3, "label": { "uk": "Кейси", "en": "Casework" } },
+        "title": { "uk": "Проєкти", "en": "Projects" },
+        "note": { "uk": "Назви та дані вигадані — це макет.", "en": "Names and data are fictional — this is a mockup." },
+        "labels": {
+          "result": { "uk": "Результат", "en": "Result" }
+        },
+        "statuses": {
+          "done": {
+            "label": { "uk": "Завершено", "en": "Completed" },
+            "tone": "done",
+            "live": false
+          },
+          "active": {
+            "label": { "uk": "Поточний", "en": "Current" },
+            "tone": "active",
+            "live": true
+          }
+        },
+        "industries": {
+          "travel": { "uk": "Туризм", "en": "Travel" },
+          "finance": { "uk": "Фінанси", "en": "Finance" },
+          "travelFinance": { "uk": "Туризм · Фінанси", "en": "Travel · Finance" }
+        },
+        "items": [
+          {
+            "num": 1,
+            "title": "SkyJoy Booking",
+            "industry": "travel",
+            "duration": { "uk": "18 місяців", "en": "18 months" },
+            "status": "done",
+            "text": {
+              "uk": "Автотести мобільного застосунку бронювання авіаквитків (iOS/Android).",
+              "en": "Automated tests for a flight booking mobile app (iOS/Android)."
+            },
+            "tags": ["Appium", "iOS · Android", "CI"],
+            "result": {
+              "uk": "Час регресії скорочено з 3 днів до 3 годин.",
+              "en": "Regression time cut from 3 days to 3 hours."
+            }
+          },
+          {
+            "num": 2,
+            "title": "PayLeaf",
+            "industry": "finance",
+            "duration": { "uk": "2 роки", "en": "2 years" },
+            "status": "done",
+            "text": {
+              "uk": "Фреймворк API-тестів для платіжного шлюзу.",
+              "en": "API test framework for a payment gateway."
+            },
+            "tags": ["REST", "Python", "Pytest"],
+            "result": {
+              "uk": "Покриття критичних сценаріїв 92%, на 40% менше дефектів у продакшені.",
+              "en": "92% critical scenario coverage, 40% fewer production defects."
+            }
+          },
+          {
+            "num": 3,
+            "title": "TourNest CRM",
+            "industry": "travel",
+            "duration": { "uk": "10 місяців", "en": "10 months" },
+            "status": "done",
+            "text": {
+              "uk": "Автоматизація тестування інтеграцій з готельними партнерами.",
+              "en": "Test automation for hotel partner integrations."
+            },
+            "tags": ["API", "Nightly CI", "Reporting"],
+            "result": {
+              "uk": "Стабільні нічні прогони та швидкий пошук збоїв на боці партнерів.",
+              "en": "Stable nightly runs and fast detection of partner-side failures."
+            }
+          },
+          {
+            "num": 4,
+            "title": "FinPulse Bank App",
+            "industry": "finance",
+            "duration": { "uk": "6 місяців", "en": "6 months" },
+            "status": "done",
+            "text": {
+              "uk": "Тестування мобільного банкінгу та e2e-автоматизація переказів.",
+              "en": "Mobile banking testing and e2e automation of transfers."
+            },
+            "tags": ["e2e", "Mobile", "Payments"],
+            "result": {
+              "uk": "Два релізи поспіль без критичних дефектів.",
+              "en": "Two consecutive releases with no critical defects."
+            }
+          },
+          {
+            "num": 5,
+            "title": "TravelMind AI",
+            "industry": "travelFinance",
+            "duration": { "uk": "з 2024, триває", "en": "since 2024, ongoing" },
+            "status": "active",
+            "text": {
+              "uk": "AI-асистент, що автоматизує обробку заявок і відшкодувань турагенції.",
+              "en": "AI assistant automating a travel agency’s requests and refunds handling."
+            },
+            "tags": ["LLM", "RAG", "Webhooks"],
+            "result": {
+              "uk": "60% запитів закриваються без участі оператора.",
+              "en": "60% of requests resolved without an operator."
+            }
+          }
+        ]
+      },
+      {
+        "type": "contacts",
+        "id": "contacts",
+        "tone": "rose",
+        "nav": { "uk": "Контакти", "en": "Contact" },
+        "kicker": { "num": 4, "label": { "uk": "Зв’язок", "en": "Contact" } },
+        "title": { "uk": "Контакти", "en": "Contact" },
+        "lead": {
+          "uk": "Розкажіть про задачу — відповім протягом дня.",
+          "en": "Tell me about your task — I’ll reply within a day."
+        },
+        "action": {
+          "label": { "uk": "Написати лист", "en": "Send an email" },
+          "channel": "email"
+        },
+        "channels": [
+          {
+            "id": "email",
+            "kind": "email",
+            "label": { "uk": "Email", "en": "Email" },
+            "value": "olena@example.com"
+          },
+          {
+            "id": "phone",
+            "kind": "phone",
+            "label": { "uk": "Телефон", "en": "Phone" },
+            "value": "+38 000 000 00 00"
+          },
+          {
+            "id": "telegram",
+            "kind": "url",
+            "label": { "uk": "Telegram", "en": "Telegram" },
+            "value": "@olena_qa",
+            "href": "https://t.me/example"
+          },
+          {
+            "id": "linkedin",
+            "kind": "url",
+            "label": { "uk": "LinkedIn", "en": "LinkedIn" },
+            "value": "linkedin.com/in/olena-kvitka",
+            "href": "https://www.linkedin.com/in/example"
+          }
+        ]
+      }
+    ],
+    "footer": {
+      "holder": { "$ref": "site.brand.name" },
+      "note": { "uk": "Усі права захищено", "en": "All rights reserved" },
+      "year": { "mode": "current" }
+    }
+  },
+  "assets": {
+    "icons": {
+      "beaker": {
+        "viewBox": "0 0 24 24",
+        "strokeWidth": 1.6,
+        "shapes": [
+          { "tag": "path", "d": "M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" },
+          { "tag": "path", "d": "M8 15h8" }
+        ]
+      },
+      "checkFrame": {
+        "viewBox": "0 0 24 24",
+        "strokeWidth": 1.6,
+        "shapes": [
+          { "tag": "path", "d": "M4 4h16v16H4z" },
+          { "tag": "path", "d": "M8 12l3 3 5-6" }
+        ]
+      },
+      "bot": {
+        "viewBox": "0 0 24 24",
+        "strokeWidth": 1.6,
+        "shapes": [
+          { "tag": "rect", "x": 5, "y": 8, "width": 14, "height": 11, "rx": 2 },
+          { "tag": "path", "d": "M12 4v4M9 13h.01M15 13h.01M9 16h6" }
+        ]
+      },
+      "cap": {
+        "viewBox": "0 0 24 24",
+        "strokeWidth": 1.6,
+        "shapes": [
+          { "tag": "path", "d": "M12 3l9 5-9 5-9-5z" },
+          { "tag": "path", "d": "M7 11v5c3 2.5 7 2.5 10 0v-5" }
+        ]
+      },
+      "portrait": {
+        "viewBox": "0 0 24 24",
+        "strokeWidth": 1.4,
+        "shapes": [
+          { "tag": "circle", "cx": 12, "cy": 8, "r": 3.6 },
+          { "tag": "path", "d": "M4.5 20.5c0-4.1 3.4-6.6 7.5-6.6s7.5 2.5 7.5 6.6" }
+        ]
+      }
+    }
+  },
+  "settings": {
+    "formatting": {
+      "numberPad": 2,
+      "toolSeparator": " · "
+    },
+    "header": { "scrolledAfterPx": 12 },
+    "reveal": { "threshold": 0.12, "rootMargin": "0px 0px -6% 0px" },
+    "parallax": { "maxShiftPx": 28, "factor": 0.055, "minViewportPx": 860 },
+    "ticker": { "minGroups": 2, "maxGroups": 8 },
+    "spotlight": { "enabled": true },
+    "heroMesh": {
+      "maxDevicePixelRatio": 2,
+      "nodeCount": { "min": 22, "max": 76, "pxPerNode": 16 },
+      "linkDistance": { "minPx": 110, "maxPx": 170, "viewportDivisor": 8 },
+      "linkAlpha": 0.15,
+      "linkWidth": 0.7,
+      "pointerLink": { "radiusPx": 150, "alpha": 0.28, "width": 0.8 },
+      "pointerForce": { "radiusPx": 190, "strength": 0.006 },
+      "velocitySpread": 0.24,
+      "damping": 0.995,
+      "wrapMarginPx": 20,
+      "nodeRadius": { "min": 0.7, "max": 2 },
+      "nodeAlpha": { "min": 0.22, "max": 0.64 },
+      "accentRatio": 0.16,
+      "accentAlphaBonus": 0.25,
+      "frameStep": { "maxMs": 48, "defaultMs": 16 }
+    }
+  }
+}
