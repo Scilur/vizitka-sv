@@ -1,15 +1,18 @@
 /* ==========================================================================
    Olena Kvitka — business card site
-   Palette: white / deep green / burgundy. Tech-editorial: serif + mono.
+   Palette: two very light grounds (green / burgundy) + deep green + burgundy.
+   Tech-editorial: serif headings, mono micro-type.
    ========================================================================== */
 
 :root {
-  --white: #ffffff;
-  --paper: #f4f8f5;
+  --page: #ecf4ef;          /* light green ground */
+  --page-rose: #f6edee;     /* light burgundy ground */
+  --surface: rgba(255, 255, 255, .66);
+  --soft: #e6f0e9;
   --ink: #15231b;
   --ink-soft: #26382e;
   --muted: #55675d;
-  --line: #e2eae5;
+  --line: #dbe7e0;
 
   --green: #1f4a36;
   --green-deep: #0d271c;
@@ -47,7 +50,7 @@ body {
   margin: 0;
   font: 1rem/1.7 var(--sans);
   color: var(--ink);
-  background: var(--white);
+  background: var(--page);
   overflow-x: hidden;
 }
 ::selection { background: var(--rose); color: #fff; }
@@ -106,7 +109,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(255, 255, 255, .82);
+  background: rgba(236, 244, 239, .86);
   -webkit-backdrop-filter: blur(16px) saturate(1.25);
   backdrop-filter: blur(16px) saturate(1.25);
   border-bottom: 1px solid var(--line);
@@ -124,8 +127,18 @@ img, svg, canvas { display: block; max-width: 100%; }
   pointer-events: none;
 }
 .site-header.is-scrolled {
-  background: rgba(255, 255, 255, .95);
+  background: rgba(238, 246, 241, .95);
   box-shadow: 0 18px 40px -32px rgba(13, 39, 28, .8);
+}
+.site-header[data-tone="rose"] {
+  background: rgba(249, 243, 244, .9);
+  border-bottom-color: #ecdce0;
+}
+.site-header.is-scrolled[data-tone="rose"] {
+  background: rgba(250, 244, 245, .96);
+}
+.site-header[data-tone="rose"]::after {
+  background: linear-gradient(90deg, transparent, rgba(122, 31, 51, .45), transparent);
 }
 
 .bar {
@@ -216,7 +229,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--paper);
+  background: rgba(255, 255, 255, .55);
 }
 .lang::before {
   content: "";
@@ -610,15 +623,18 @@ img, svg, canvas { display: block; max-width: 100%; }
   position: relative;
   padding: clamp(3.2rem, 7vw, 5.5rem) 0;
 }
-.section--paper {
-  background: var(--paper);
-  border-block: 1px solid var(--line);
+.section--rose {
+  background: var(--page-rose);
+  border-block: 1px solid rgba(122, 31, 51, .08);
+  --line: #ebdadd;
+  --soft: #f6e2e6;
+  --surface: rgba(255, 255, 255, .58);
 }
-.section--paper::before {
+.section--rose::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(31, 74, 54, .1) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(122, 31, 51, .1) 1px, transparent 1px);
   background-size: 26px 26px;
   -webkit-mask-image: radial-gradient(90% 80% at 80% 10%, #000, transparent 70%);
   mask-image: radial-gradient(90% 80% at 80% 10%, #000, transparent 70%);
@@ -666,7 +682,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   padding: 1.4rem 1.5rem 1.1rem;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: rgba(255, 255, 255, .9);
+  background: var(--surface);
   box-shadow: var(--shadow-md);
   overflow: hidden;
 }
@@ -749,7 +765,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   border: 1px solid var(--line);
   border-left: 3px solid var(--green);
   border-radius: 0 var(--r-md) var(--r-md) 0;
-  background: linear-gradient(105deg, #fff, #f8fbf9);
+  background: linear-gradient(105deg, rgba(255, 255, 255, .9), rgba(244, 250, 246, .92));
   box-shadow: var(--shadow-sm);
 }
 .floral-ico {
@@ -779,7 +795,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   padding: 1.55rem 1.4rem 1.35rem;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
@@ -850,7 +866,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   padding: .3rem .5rem;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
-  background: var(--paper);
+  background: var(--soft);
   font: 600 .65rem/1 var(--mono);
   letter-spacing: .05em;
   color: var(--muted);
@@ -871,7 +887,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   padding: 1.5rem 1.5rem 1.5rem 1.6rem;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
@@ -898,7 +914,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   box-shadow: var(--shadow-md);
 }
 .project.is-current {
-  background: linear-gradient(118deg, #ffffff 0%, #f1f8f4 58%, #eaf3ed 100%);
+  background: linear-gradient(118deg, rgba(255, 255, 255, .9) 0%, rgba(233, 243, 236, .9) 58%, rgba(224, 238, 229, .92) 100%);
   border-color: rgba(31, 74, 54, .18);
 }
 .project.is-current:hover {
@@ -1012,7 +1028,7 @@ img, svg, canvas { display: block; max-width: 100%; }
   padding: .85rem 2.2rem .85rem 1rem;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  background: #fff;
+  background: var(--surface);
   transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
 }
 .contact-list li::after {
@@ -1149,7 +1165,8 @@ img, svg, canvas { display: block; max-width: 100%; }
   .site-header, .progress, .hero-net, .hero-glow, .hero-ticker, .float-chip, .ring, .cta, .skip { display: none !important; }
   body { color: #000; background: #fff; }
   .hero { color: #000; background: #fff; padding: 0 0 1rem; }
-  .hero h1, .hero .lead, .hero .eyebrow, .status { color: #000; }
+  .hero h1, .hero .lead, .hero .eyebrow, .hero-status { color: #000; }
   .section { padding: 1rem 0; break-inside: avoid; }
-  .card, .project, .panel { box-shadow: none; border-color: #ccc; }
+  .section, .section--rose { background: transparent; border: 0; }
+  .card, .project, .panel, .floral, .contact-list li { background: #fff; box-shadow: none; border-color: #ccc; }
 }

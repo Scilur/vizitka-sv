@@ -23,6 +23,7 @@
     }
     parallax(y);
     updateActive();
+    updateHeaderTone();
   }
 
   function requestScroll() {
@@ -92,6 +93,22 @@
       if (section.getBoundingClientRect().top <= offset) current = section.id;
     });
     setActive(current);
+  }
+
+  /* header tint follows the section that sits right under it */
+  var sectionBlocks = Array.prototype.slice.call(document.querySelectorAll('section.section'));
+  function updateHeaderTone() {
+    if (!header) return;
+    var line = header.getBoundingClientRect().bottom + 1;
+    var tone = 'green';
+    for (var i = 0; i < sectionBlocks.length; i++) {
+      var rect = sectionBlocks[i].getBoundingClientRect();
+      if (rect.top <= line && rect.bottom > line) {
+        tone = sectionBlocks[i].classList.contains('section--rose') ? 'rose' : 'green';
+        break;
+      }
+    }
+    if (header.getAttribute('data-tone') !== tone) header.setAttribute('data-tone', tone);
   }
 
   /* ---------- card spotlight ---------- */
