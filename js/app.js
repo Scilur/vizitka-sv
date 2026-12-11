@@ -1,14 +1,16 @@
 /* Data-driven renderer.
-   The page is a template: every string, number, icon and contact link
-   comes from content.json. Nothing site-specific lives in this file. */
+   content.json — все тексти й дані; design.json — оформлення, іконки, тайминги.
+   Цей файл не містить ні тексту сайту, ні магічних чисел. */
 (function () {
   'use strict';
 
   var CONTENT_URL = 'content.json';
+  var DESIGN_URL = 'design.json';
 
   var state = {
     content: null,
-    lang: 'uk',
+    design: null,
+    lang: 'ua',
     app: document.getElementById('app')
   };
 
@@ -32,7 +34,7 @@
     if (typeof value === 'object') {
       if (value.$ref) return text(resolveRef(value.$ref));
       if (value[state.lang] !== undefined) return text(value[state.lang]);
-      var fallback = state.content.site.meta.defaultLanguage;
+      var fallback = state.content.meta.defaultLanguage;
       if (value[fallback] !== undefined) return text(value[fallback]);
     }
     return '';
@@ -54,8 +56,8 @@
     return out;
   }
 
-  function setting(path, fallback) {
-    var node = state.content.settings;
+  function design(path, fallback) {
+    var node = state.design;
     var parts = path.split('.');
     for (var i = 0; i < parts.length; i++) {
       if (node == null) return fallback;
@@ -65,7 +67,7 @@
   }
 
   function icon(name, className) {
-    var def = state.content.assets.icons[name];
+    var def = state.design.icons[name];
     if (!def) return '';
     var attrs = 'viewBox="' + esc(def.viewBox || '0 0 24 24') + '"' +
       ' fill="none" stroke="currentColor"' +
@@ -84,9 +86,13 @@
     return '<svg' + (className ? ' class="' + esc(className) + '"' : '') + ' ' + attrs + '>' + shapes + '</svg>';
   }
 
+  function numbers() {
+    return design('formatting.numberPad', 2);
+  }
+
   function toolList(tools) {
     return tools.map(function (tool) { return esc(text(tool)); })
-      .join(esc(setting('formatting.toolSeparator', ' · ')));
+      .join(esc(design('formatting.toolSeparator', ' · ')));
   }
 
   function channelHref(channel) {
@@ -97,20 +103,24 @@
     return String(channel.value);
   }
 
-  function reveal(extra) {
-    return ' data-reveal' + (extra ? ' ' + extra : '');
+  function sectionTone(section) {
+    return design('sectionTone.' + section.id, 'green');
+  }
+
+  function sectionClass(section) {
+    return 'section' + (sectionTone(section) === 'rose' ? ' section--rose' : '');
   }
 
   /* ---------- section renderers ---------- */
 
-  function renderHeader(site) {
-    var navItems = site.sections.filter(function (section) { return section.nav; })
+  function renderHeader(content) {
+    var navItems = content.sections.filter(function (section) { return section.nav; })
       .map(function (section) {
         return '<li><a href="#' + esc(section.id) + '" data-nav="' + esc(section.id) + '">' +
           esc(text(section.nav)) + '</a></li>';
       }).join('');
 
-    var langButtons = site.meta.languages.map(function (language) {
+    var langButtons = content.meta.languages.map(function (language) {
       return '<button type="button" data-lang="' + esc(language.code) + '" aria-pressed="' +
         (language.code === state.lang) + '">' + esc(language.label) + '</button>';
     }).join('');
@@ -118,15 +128,15 @@
     return '' +
       '<header class="site-header" id="site-header">' +
         '<div class="container bar">' +
-          '<a class="brand" href="' + esc(site.brand.href) + '">' +
-            '<span class="brand-mark" aria-hidden="true">' + esc(text(site.brand.mark)) + '</span>' +
-            '<span class="brand-name">' + esc(text(site.brand.name)) + '</span>' +
+          '<a class="brand" href="' + esc(content.brand.href) + '">' +
+            '<span class="brand-mark" aria-hidden="true">' + esc(text(content.brand.mark)) + '</span>' +
+            '<span class="brand-name">' + esc(text(content.brand.name)) + '</span>' +
           '</a>' +
-          '<nav aria-label="' + esc(text(site.meta.a11y.navLabel)) + '">' +
+          '<nav aria-label="' + esc(text(content.meta.a11y.navLabel)) + '">' +
             '<ul class="nav" id="nav">' + navItems + '</ul>' +
           '</nav>' +
           '<div class="lang" id="lang" role="group" aria-label="' +
-            esc(text(site.meta.a11y.languageGroupLabel)) + '" data-active="' + esc(state.lang) + '">' +
+            esc(text(content.meta.a11y.languageGroupLabel)) + '" data-active="' + esc(state.lang) + '">' +
             langButtons +
           '</div>' +
         '</div>' +
@@ -136,21 +146,25 @@
   function renderHero(section) {
     var titleId = section.titleId || 'hero-title';
     var rings = '';
-    for (var ring = 1; ring <= (section.portrait.rings || 0); ring++) {
+    for (var ring = 1; ring <= design('hero.portrait.rings', 0); ring++) {
       rings += '<span class="ring ring-' + ring + '" aria-hidden="true"></span>';
     }
 
+    var chipDot = design('hero.chips.dot', false);
     var chips = section.portrait.chips.map(function (chip) {
       return '<span class="float-chip chip-' + esc(chip.slot) + '" aria-hidden="true">' +
-        (chip.dot ? '<i></i>' : '') + esc(text(chip.label)) + '</span>';
+        (chipDot ? '<i></i>' : '') + esc(text(chip.label)) + '</span>';
     }).join('');
 
     var quickStack = section.quickStack.map(function (item) {
       return '<li>' + esc(text(item)) + '</li>';
     }).join('');
 
-    var actions = section.actions.map(function (action) {
-      return '<a class="btn ' + esc(action.variant || 'primary') + '" href="' + esc(action.href) + '">' +
+    var variants = design('hero.actionVariants', []);
+    var fallbackVariant = design('hero.defaultActionVariant', 'ghost');
+    var actions = section.actions.map(function (action, index) {
+      var variant = variants[index] || fallbackVariant;
+      return '<a class="btn ' + esc(variant) + '" href="' + esc(action.href) + '">' +
         esc(text(action.label)) + '</a>';
     }).join('');
 
@@ -165,7 +179,8 @@
         '<span class="hero-glow glow-2" aria-hidden="true"></span>' +
         '<div class="container hero-grid">' +
           '<div class="hero-copy">' +
-            '<p class="hero-status">' + (section.status.live ? '<span class="dot" aria-hidden="true"></span>' : '') +
+            '<p class="hero-status">' +
+              (design('hero.statusDot', false) ? '<span class="dot" aria-hidden="true"></span>' : '') +
               '<span>' + esc(text(section.status.label)) + '</span></p>' +
             '<p class="eyebrow">' + esc(text(section.eyebrow)) + '</p>' +
             '<h1 id="' + esc(titleId) + '">' + esc(text(section.title)) + '</h1>' +
@@ -178,7 +193,7 @@
               rings +
               '<figure class="photo" role="img" aria-label="' + esc(text(section.portrait.ariaLabel)) + '">' +
                 '<span class="photo-inner">' +
-                  icon(section.portrait.placeholderIcon) +
+                  icon(section.portrait.glyph) +
                   '<span class="photo-cap">' + esc(text(section.portrait.caption)) + '</span>' +
                 '</span>' +
               '</figure>' +
@@ -188,7 +203,7 @@
         '</div>' +
         '<div class="hero-ticker" aria-hidden="true">' +
           '<div class="ticker-track" id="ticker" style="animation-duration:' +
-            esc(section.ticker.durationSeconds) + 's">' +
+            esc(design('motion.ticker.durationSeconds', 42)) + 's">' +
             '<div class="ticker-group">' + tickerItems + '</div>' +
           '</div>' +
         '</div>' +
@@ -199,7 +214,7 @@
     return '' +
       '<div class="section-head" data-reveal>' +
         '<p class="kicker"><span class="kicker-num">' +
-          esc(num(section.kicker.num, setting('formatting.numberPad', 2))) + '</span>' +
+          esc(num(section.kicker.num, numbers())) + '</span>' +
           '<span>' + esc(text(section.kicker.label)) + '</span>' +
           '<span class="kicker-line" aria-hidden="true"></span></p>' +
         '<h2 id="' + esc(titleId) + '">' + esc(text(section.title)) + '</h2>' +
@@ -211,14 +226,19 @@
     var paragraphs = section.body.paragraphs.map(function (paragraph) {
       return '<p>' + esc(text(paragraph)) + '</p>';
     }).join('');
-    var floralSize = section.floral.imageSize || {};
+    var motif = section.floral.motif ? state.design.images[section.floral.motif] : null;
+    var floralImage = motif
+      ? '<img class="floral-ico" src="' + esc(motif.src) + '" alt="" width="' +
+        esc(motif.width) + '" height="' + esc(motif.height) + '">'
+      : '';
     var groups = section.aside.groups.map(function (group) {
       return '<li><span class="stack-k">' + esc(text(group.key)) + '</span>' +
         '<span class="stack-v">' + toolList(group.tools) + '</span></li>';
     }).join('');
 
     return '' +
-      '<section id="' + esc(section.id) + '" class="section" data-tone="green" aria-labelledby="' + esc(titleId) + '">' +
+      '<section id="' + esc(section.id) + '" class="' + sectionClass(section) +
+        '" data-tone="' + esc(sectionTone(section)) + '" aria-labelledby="' + esc(titleId) + '">' +
         '<div class="container">' +
           renderSectionHead(section, titleId) +
           '<div class="about-grid">' +
@@ -226,14 +246,13 @@
               '<p class="intro">' + esc(text(section.body.lead)) + '</p>' +
               paragraphs +
               '<div class="floral">' +
-                '<img class="floral-ico" src="' + esc(section.floral.image) + '" alt="" width="' +
-                  esc(floralSize.width || 46) + '" height="' + esc(floralSize.height || 46) + '">' +
+                floralImage +
                 '<h3>' + esc(text(section.floral.title)) + '</h3>' +
                 '<p>' + esc(text(section.floral.text)) + '</p>' +
               '</div>' +
             '</div>' +
             '<aside class="panel" data-reveal style="--i:1" aria-label="' +
-              esc(text(section.aside.ariaLabel || state.content.site.meta.a11y.stackPanelLabel)) + '">' +
+              esc(text(section.aside.ariaLabel || state.content.meta.a11y.stackPanelLabel)) + '">' +
               '<p class="panel-title"><span class="panel-dot" aria-hidden="true"></span>' +
                 '<span>' + esc(text(section.aside.title)) + '</span></p>' +
               '<ul class="stack-list">' + groups + '</ul>' +
@@ -252,7 +271,7 @@
       return '' +
         '<li class="card" data-reveal style="--i:' + index + '">' +
           '<span class="card-num" aria-hidden="true">' +
-            esc(num(item.num, setting('formatting.numberPad', 2))) + '</span>' +
+            esc(num(item.num, numbers())) + '</span>' +
           icon(item.icon, 'ico') +
           '<h3>' + esc(text(item.title)) + '</h3>' +
           '<p>' + esc(text(item.text)) + '</p>' +
@@ -261,9 +280,8 @@
     }).join('');
 
     return '' +
-      '<section id="' + esc(section.id) + '" class="section' +
-        (section.tone === 'rose' ? ' section--rose' : '') + '" data-tone="' + esc(section.tone || 'green') +
-        '" aria-labelledby="' + esc(titleId) + '">' +
+      '<section id="' + esc(section.id) + '" class="' + sectionClass(section) +
+        '" data-tone="' + esc(sectionTone(section)) + '" aria-labelledby="' + esc(titleId) + '">' +
         '<div class="container">' +
           renderSectionHead(section, titleId) +
           '<ul class="cards">' + cards + '</ul>' +
@@ -275,22 +293,23 @@
     var titleId = section.id + '-title';
     var items = section.items.map(function (item, index) {
       var status = section.statuses[item.status] || {};
+      var styles = design('statusStyles.' + item.status, {});
       var industry = section.industries[item.industry];
       var tags = item.tags.map(function (tag) {
         return '<li>' + esc(text(tag)) + '</li>';
       }).join('');
-      var isCurrent = status.live === true;
       return '' +
-        '<li class="project' + (isCurrent ? ' is-current' : '') + '" data-reveal style="--i:' + index + '">' +
+        '<li class="project' + (styles.dot === true ? ' is-current' : '') +
+          '" data-reveal style="--i:' + index + '">' +
           '<div class="project-info">' +
             '<span class="num" aria-hidden="true">' +
-              esc(num(item.num, setting('formatting.numberPad', 2))) + '</span>' +
+              esc(num(item.num, numbers())) + '</span>' +
             '<span class="tag">' + esc(text(industry)) + '</span>' +
             '<h3>' + esc(text(item.title)) + '</h3>' +
             '<p class="meta"><span>' + esc(text(item.duration)) + '</span>' +
               '<span class="sep" aria-hidden="true"></span>' +
-              '<span class="status ' + esc(status.tone || 'done') + '">' +
-                (status.live ? '<span class="dot" aria-hidden="true"></span>' : '') +
+              '<span class="status ' + esc(styles.tone || 'done') + '">' +
+                (styles.dot === true ? '<span class="dot" aria-hidden="true"></span>' : '') +
                 '<span>' + esc(text(status.label)) + '</span></span></p>' +
           '</div>' +
           '<div class="project-body">' +
@@ -303,8 +322,8 @@
     }).join('');
 
     return '' +
-      '<section id="' + esc(section.id) + '" class="section" data-tone="' + esc(section.tone || 'green') +
-        '" aria-labelledby="' + esc(titleId) + '">' +
+      '<section id="' + esc(section.id) + '" class="' + sectionClass(section) +
+        '" data-tone="' + esc(sectionTone(section)) + '" aria-labelledby="' + esc(titleId) + '">' +
         '<div class="container">' +
           renderSectionHead(section, titleId) +
           '<p class="note" data-reveal>' + esc(text(section.note)) + '</p>' +
@@ -325,9 +344,8 @@
     }).join('');
 
     return '' +
-      '<section id="' + esc(section.id) + '" class="section' +
-        (section.tone === 'rose' ? ' section--rose' : '') + '" data-tone="' + esc(section.tone || 'green') +
-        '" aria-labelledby="' + esc(titleId) + '">' +
+      '<section id="' + esc(section.id) + '" class="' + sectionClass(section) +
+        '" data-tone="' + esc(sectionTone(section)) + '" aria-labelledby="' + esc(titleId) + '">' +
         '<div class="container">' +
           renderSectionHead(section, titleId) +
           '<div class="contact-grid">' +
@@ -342,16 +360,15 @@
       '</section>';
   }
 
-  function renderFooter(site) {
-    var year = site.footer.year && site.footer.year.mode === 'current'
-      ? new Date().getFullYear()
-      : text(site.footer.year);
+  function renderFooter(content) {
+    var yearMode = design('footerYear', 'current');
+    var year = yearMode === 'current' ? new Date().getFullYear() : text(yearMode);
     return '' +
       '<footer class="footer">' +
         '<div class="container footer-inner">' +
           '<span>© <span id="year">' + esc(year) + '</span> ' +
-            '<span>' + esc(text(site.footer.holder)) + '</span></span>' +
-          '<span class="footer-note">' + esc(text(site.footer.note)) + '</span>' +
+            '<span>' + esc(text(content.footer.holder)) + '</span></span>' +
+          '<span class="footer-note">' + esc(text(content.footer.note)) + '</span>' +
         '</div>' +
       '</footer>';
   }
@@ -367,69 +384,76 @@
   /* ---------- page assembly ---------- */
 
   function render() {
-    var site = state.content.site;
+    var content = state.content;
     var language = null;
-    for (var i = 0; i < site.meta.languages.length; i++) {
-      if (site.meta.languages[i].code === state.lang) language = site.meta.languages[i];
+    for (var i = 0; i < content.meta.languages.length; i++) {
+      if (content.meta.languages[i].code === state.lang) language = content.meta.languages[i];
     }
-    language = language || site.meta.languages[0];
+    language = language || content.meta.languages[0];
 
-    var sections = site.sections.map(function (section) {
+    var sections = content.sections.map(function (section) {
       var renderer = RENDERERS[section.type];
       return renderer ? renderer(section) : '';
     }).join('');
 
-    var chrome = site.chrome || {};
+    var chrome = content.chrome || {};
     var skip = chrome.skipLink
       ? '<a class="skip" href="' + esc(chrome.skipLink.href) + '">' + esc(text(chrome.skipLink.label)) + '</a>'
       : '';
-    var progress = !chrome.progress || chrome.progress.enabled !== false
+    var progress = design('chrome.progressBar', true)
       ? '<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>'
       : '';
 
-    state.app.innerHTML = skip + progress + renderHeader(site) +
-      '<main id="main">' + sections + '</main>' + renderFooter(site);
+    state.app.innerHTML = skip + progress + renderHeader(content) +
+      '<main id="main">' + sections + '</main>' + renderFooter(content);
 
     document.documentElement.lang = language.htmlLang || language.code;
-    document.title = text(site.meta.seo.title);
+    document.title = text(content.meta.seo.title);
 
     var description = document.querySelector('meta[name="description"]');
-    if (description) description.setAttribute('content', text(site.meta.seo.description));
+    if (description) description.setAttribute('content', text(content.meta.seo.description));
 
     var themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor && site.meta.seo.themeColor) themeColor.setAttribute('content', site.meta.seo.themeColor);
+    if (themeColor && content.meta.seo.themeColor) themeColor.setAttribute('content', content.meta.seo.themeColor);
 
     var favicon = document.querySelector('link[rel="icon"]');
-    if (favicon && site.meta.seo.favicon) favicon.setAttribute('href', site.meta.seo.favicon);
+    if (favicon && content.meta.seo.favicon) favicon.setAttribute('href', content.meta.seo.favicon);
 
-    if (window.SiteUI && window.SiteUI.init) window.SiteUI.init(state.content.settings);
+    if (window.SiteUI && window.SiteUI.init) window.SiteUI.init(state.design);
   }
 
   function setLang(code) {
-    var languages = state.content.site.meta.languages;
-    var known = languages.some(function (language) { return language.code === code; });
-    if (!known) return;
-    if (code === state.lang) return;
+    var known = state.content.meta.languages.some(function (language) { return language.code === code; });
+    if (!known || code === state.lang) return;
     state.lang = code;
-    try { localStorage.setItem(state.content.site.meta.languageStorageKey, code); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem(design('languageStorageKey', 'lang'), code); } catch (e) { /* storage unavailable */ }
     render();
   }
 
-  function storedLang(site) {
+  function storedLang(content) {
     var stored = null;
-    try { stored = localStorage.getItem(site.meta.languageStorageKey); } catch (e) { /* storage unavailable */ }
-    var known = site.meta.languages.some(function (language) { return language.code === stored; });
-    return known ? stored : site.meta.defaultLanguage;
+    try { stored = localStorage.getItem(design('languageStorageKey', 'lang')); } catch (e) { /* storage unavailable */ }
+    var aliases = content.meta.legacyLanguageCodes || {};
+    if (stored && aliases[stored]) stored = aliases[stored];
+    var known = content.meta.languages.some(function (language) { return language.code === stored; });
+    return known ? stored : content.meta.defaultLanguage;
   }
 
   /* ---------- boot ---------- */
 
+  function fetchJson(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (response) {
+      if (!response.ok) throw new Error(url + ': HTTP ' + response.status);
+      return response.json();
+    });
+  }
+
   function showError(detail) {
     var isServed = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-    var title = isServed ? 'Не вдалося завантажити content.json' : 'Сторінка потребує локального сервера';
+    var title = isServed ? 'Не вдалося завантажити дані сторінки' : 'Сторінка потребує локального сервера';
     var body = isServed
-      ? 'Перевірте, що файл <code>content.json</code> лежить поруч зі сторінкою і містить валідний JSON.'
-      : 'Дані лежать у <code>content.json</code>, а браузер не дозволяє читати файли з диска напряму. Запустіть у теці проєкту <code>python -m http.server 8000</code> і відкрийте <code>http://localhost:8000</code>.';
+      ? 'Перевірте, що <code>content.json</code> і <code>design.json</code> лежать поруч зі сторінкою і містять валідний JSON.'
+      : 'Дані лежать у <code>content.json</code> і <code>design.json</code>, а браузер не дозволяє читати файли з диска напряму. Запустіть у теці проєкту <code>python -m http.server 8000</code> і відкрийте <code>http://localhost:8000</code>.';
 
     state.app.innerHTML = '' +
       '<div style="max-width:44rem;margin:12vh auto;padding:0 1.5rem;font:400 1rem/1.6 system-ui,sans-serif;color:#1f4a36">' +
@@ -441,14 +465,11 @@
   }
 
   function boot() {
-    fetch(CONTENT_URL, { cache: 'no-store' })
-      .then(function (response) {
-        if (!response.ok) throw new Error(CONTENT_URL + ': HTTP ' + response.status);
-        return response.json();
-      })
-      .then(function (content) {
-        state.content = content;
-        state.lang = storedLang(content.site);
+    Promise.all([fetchJson(CONTENT_URL), fetchJson(DESIGN_URL)])
+      .then(function (files) {
+        state.content = files[0];
+        state.design = files[1];
+        state.lang = storedLang(state.content);
         render();
 
         state.app.addEventListener('click', function (event) {
@@ -471,6 +492,7 @@
   window.SiteContent = {
     setLang: setLang,
     get lang() { return state.lang; },
-    get data() { return state.content; }
+    get data() { return state.content; },
+    get design() { return state.design; }
   };
 })();

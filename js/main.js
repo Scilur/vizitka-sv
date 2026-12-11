@@ -1,6 +1,6 @@
 /* Interactions: header state, scroll progress, reveal, active nav,
    card spotlight, tool ticker, hero particle mesh, portrait parallax.
-   All numeric parameters come from content.json -> settings. */
+   All numeric parameters come from design.json -> motion. */
 (function (global) {
   'use strict';
 
@@ -9,8 +9,8 @@
   var startMesh = null;
   var stopMesh = null;
 
-  function cfg(settings, path, fallback) {
-    var node = settings;
+  function cfg(tokens, path, fallback) {
+    var node = tokens;
     var parts = path.split('.');
     for (var i = 0; i < parts.length; i++) {
       if (node == null) return fallback;
@@ -32,10 +32,10 @@
     stopMesh = null;
   }
 
-  function init(settings) {
+  function init(tokens) {
     destroy();
 
-    var s = settings || {};
+    var s = tokens || {};
     var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
     var caf = window.cancelAnimationFrame || function (id) { return clearTimeout(id); };
     var reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,7 +44,7 @@
     /* ---------- header + scroll progress ---------- */
     var header = document.getElementById('site-header');
     var progressBar = document.getElementById('progress-bar');
-    var scrolledAfter = cfg(s, 'header.scrolledAfterPx', 12);
+    var scrolledAfter = cfg(s, 'motion.header.scrolledAfterPx', 12);
     var scrollQueued = false;
 
     function onScrollFrame() {
@@ -74,9 +74,9 @@
 
     /* ---------- portrait parallax ---------- */
     var portrait = document.querySelector('.portrait');
-    var parallaxMax = cfg(s, 'parallax.maxShiftPx', 28);
-    var parallaxFactor = cfg(s, 'parallax.factor', 0.055);
-    var parallaxMinViewport = cfg(s, 'parallax.minViewportPx', 860);
+    var parallaxMax = cfg(s, 'motion.parallax.maxShiftPx', 28);
+    var parallaxFactor = cfg(s, 'motion.parallax.factor', 0.055);
+    var parallaxMinViewport = cfg(s, 'motion.parallax.minViewportPx', 860);
 
     function parallax(y) {
       if (!portrait) return;
@@ -110,8 +110,8 @@
           }
         });
       }, {
-        threshold: cfg(s, 'reveal.threshold', 0.12),
-        rootMargin: cfg(s, 'reveal.rootMargin', '0px 0px -6% 0px')
+        threshold: cfg(s, 'motion.reveal.threshold', 0.12),
+        rootMargin: cfg(s, 'motion.reveal.rootMargin', '0px 0px -6% 0px')
       });
       revealItems.forEach(function (el) { revealIO.observe(el); });
       cleanups.push(function () { revealIO.disconnect(); });
@@ -162,7 +162,7 @@
     }
 
     /* ---------- card spotlight ---------- */
-    if (cfg(s, 'spotlight.enabled', true)) {
+    if (cfg(s, 'motion.spotlight.enabled', true)) {
       document.querySelectorAll('.card').forEach(function (card) {
         add(card, 'pointermove', function (event) {
           if (reduceMotion.matches) return;
@@ -177,8 +177,8 @@
     var tickerTrack = document.getElementById('ticker');
     var tickerGroup = tickerTrack && tickerTrack.querySelector('.ticker-group');
     if (tickerTrack && tickerGroup) {
-      var minGroups = cfg(s, 'ticker.minGroups', 2);
-      var maxGroups = cfg(s, 'ticker.maxGroups', 8);
+      var minGroups = cfg(s, 'motion.ticker.minGroups', 2);
+      var maxGroups = cfg(s, 'motion.ticker.maxGroups', 8);
       var viewport = document.documentElement.clientWidth || 1024;
       var groups = 1;
       while (groups < minGroups || tickerTrack.scrollWidth < viewport * 2) {
@@ -202,7 +202,7 @@
       var ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      var mesh = cfg(s, 'heroMesh', {});
+      var mesh = cfg(s, 'motion.heroMesh', {});
       var hero = canvas.parentNode;
       var nodes = [];
       var width = 0;
