@@ -1,0 +1,5 @@
+# local scratch / preview artefacts
+.shots/
+node_modules/
+.DS_Store
+Thumbs.db
