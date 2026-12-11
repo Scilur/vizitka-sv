@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "name": "Vizitka — design tokens",
+    "version": "1.0.0",
+    "role": "Оформлення, геометрія іконок, тайминги анімацій. Тексти — у content.json."
+  },
+  "formatting": {
+    "numberPad": 2,
+    "toolSeparator": " · "
+  },
+  "chrome": {
+    "progressBar": true
+  },
+  "languageStorageKey": "lang",
+  "footerYear": "current",
+  "sectionTone": {
+    "about": "green",
+    "services": "rose",
+    "projects": "green",
+    "contacts": "rose"
+  },
+  "statusStyles": {
+    "done": { "tone": "done", "dot": false },
+    "active": { "tone": "active", "dot": true }
+  },
+  "hero": {
+    "statusDot": true,
+    "actionVariants": ["primary", "ghost"],
+    "defaultActionVariant": "ghost",
+    "portrait": { "rings": 2 },
+    "chips": { "dot": true }
+  },
+  "images": {
+    "petals": { "src": "assets/petals.svg", "width": 46, "height": 46 }
+  },
+  "icons": {
+    "beaker": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "path", "d": "M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" },
+        { "tag": "path", "d": "M8 15h8" }
+      ]
+    },
+    "checkFrame": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "path", "d": "M4 4h16v16H4z" },
+        { "tag": "path", "d": "M8 12l3 3 5-6" }
+      ]
+    },
+    "bot": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "rect", "x": 5, "y": 8, "width": 14, "height": 11, "rx": 2 },
+        { "tag": "path", "d": "M12 4v4M9 13h.01M15 13h.01M9 16h6" }
+      ]
+    },
+    "cap": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "path", "d": "M12 3l9 5-9 5-9-5z" },
+        { "tag": "path", "d": "M7 11v5c3 2.5 7 2.5 10 0v-5" }
+      ]
+    },
+    "portrait": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.4,
+      "shapes": [
+        { "tag": "circle", "cx": 12, "cy": 8, "r": 3.6 },
+        { "tag": "path", "d": "M4.5 20.5c0-4.1 3.4-6.6 7.5-6.6s7.5 2.5 7.5 6.6" }
+      ]
+    }
+  },
+  "motion": {
+    "header": { "scrolledAfterPx": 12 },
+    "reveal": { "threshold": 0.12, "rootMargin": "0px 0px -6% 0px" },
+    "parallax": { "maxShiftPx": 28, "factor": 0.055, "minViewportPx": 860 },
+    "ticker": { "durationSeconds": 42, "minGroups": 2, "maxGroups": 8 },
+    "spotlight": { "enabled": true },
+    "heroMesh": {
+      "maxDevicePixelRatio": 2,
+      "nodeCount": { "min": 22, "max": 76, "pxPerNode": 16 },
+      "linkDistance": { "minPx": 110, "maxPx": 170, "viewportDivisor": 8 },
+      "linkAlpha": 0.15,
+      "linkWidth": 0.7,
+      "pointerLink": { "radiusPx": 150, "alpha": 0.28, "width": 0.8 },
+      "pointerForce": { "radiusPx": 190, "strength": 0.006 },
+      "velocitySpread": 0.24,
+      "damping": 0.995,
+      "wrapMarginPx": 20,
+      "nodeRadius": { "min": 0.7, "max": 2 },
+      "nodeAlpha": { "min": 0.22, "max": 0.64 },
+      "accentRatio": 0.16,
+      "accentAlphaBonus": 0.25,
+      "frameStep": { "maxMs": 48, "defaultMs": 16 }
+    }
+  }
+}
