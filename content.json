@@ -9,12 +9,12 @@
     ],
     "seo": {
       "title": {
-        "ua": "Олена Квітка — QA Automation & AI",
-        "en": "Olena Kvitka — QA Automation & AI"
+        "ua": "Світлана Резнік — QA Automation & AI",
+        "en": "Svitlana Reznik — QA Automation & AI"
       },
       "description": {
-        "ua": "Олена Квітка — QA-автоматизатор, консультант з AI-автоматизації бізнесу. Туризм і фінанси.",
-        "en": "Olena Kvitka — QA automation engineer and AI business automation consultant. Travel and finance."
+        "ua": "Світлана Резнік — QA-автоматизатор, консультант з AI-автоматизації бізнесу. Туризм і фінанси.",
+        "en": "Svitlana Reznik — QA automation engineer and AI business automation consultant. Travel and finance."
       },
       "themeColor": "#0d271c",
       "favicon": "assets/flower.svg"
@@ -28,8 +28,8 @@
   },
   "brand": {
     "href": "#top",
-    "mark": { "ua": "ОК", "en": "OK" },
-    "name": { "ua": "Олена Квітка", "en": "Olena Kvitka" }
+    "mark": { "ua": "СР", "en": "SR" },
+    "name": { "ua": "Світлана Резнік", "en": "Svitlana Reznik" }
   },
   "chrome": {
     "skipLink": {
