@@ -2,10 +2,20 @@
   "meta": {
     "version": "4.0.0",
     "defaultLanguage": "ua",
-    "legacyLanguageCodes": { "uk": "ua" },
+    "legacyLanguageCodes": {
+      "uk": "ua"
+    },
     "languages": [
-      { "code": "ua", "label": "UA", "htmlLang": "uk" },
-      { "code": "en", "label": "EN", "htmlLang": "en" }
+      {
+        "code": "ua",
+        "label": "UA",
+        "htmlLang": "uk"
+      },
+      {
+        "code": "en",
+        "label": "EN",
+        "htmlLang": "en"
+      }
     ],
     "seo": {
       "title": {
@@ -20,21 +30,42 @@
       "favicon": "assets/flower.svg"
     },
     "a11y": {
-      "navLabel": { "ua": "Основна навігація", "en": "Main navigation" },
-      "languageGroupLabel": { "ua": "Мова", "en": "Language" },
-      "stackPanelLabel": { "ua": "Інструменти та стек", "en": "Tools and stack" },
-      "photoLabel": { "ua": "Місце для фото", "en": "Photo placeholder" }
+      "navLabel": {
+        "ua": "Основна навігація",
+        "en": "Main navigation"
+      },
+      "languageGroupLabel": {
+        "ua": "Мова",
+        "en": "Language"
+      },
+      "stackPanelLabel": {
+        "ua": "Інструменти та стек",
+        "en": "Tools and stack"
+      },
+      "photoLabel": {
+        "ua": "Місце для фото",
+        "en": "Photo placeholder"
+      }
     }
   },
   "brand": {
     "href": "#top",
-    "mark": { "ua": "СР", "en": "SR" },
-    "name": { "ua": "Світлана Резнік", "en": "Svitlana Reznik" }
+    "mark": {
+      "ua": "СР",
+      "en": "SR"
+    },
+    "name": {
+      "ua": "Світлана Резнік",
+      "en": "Svitlana Reznik"
+    }
   },
   "chrome": {
     "skipLink": {
       "href": "#main",
-      "label": { "ua": "Перейти до змісту", "en": "Skip to content" }
+      "label": {
+        "ua": "Перейти до змісту",
+        "en": "Skip to content"
+      }
     }
   },
   "sections": [
@@ -43,33 +74,66 @@
       "id": "top",
       "titleId": "hero-title",
       "status": {
-        "label": { "ua": "Відкрита до нових проєктів", "en": "Open to new projects" }
+        "label": {
+          "ua": "Відкрита до нових проєктів",
+          "en": "Open to new projects"
+        }
       },
-      "eyebrow": { "ua": "QA Automation · AI-консалтинг", "en": "QA Automation · AI Consulting" },
-      "title": { "$ref": "brand.name" },
+      "eyebrow": {
+        "ua": "QA Automation · AI-консалтинг",
+        "en": "QA Automation · AI Consulting"
+      },
+      "title": {
+        "$ref": "brand.name"
+      },
       "lead": {
         "ua": "Роблю софт надійним, а бізнес — швидшим: автоматичне тестування та AI-автоматизація для туризму й фінансів.",
         "en": "I make software reliable and businesses faster: test automation and AI automation for travel and finance."
       },
-      "quickStack": ["Playwright", "Python", "CI/CD", "LLM"],
+      "quickStack": [
+        "Playwright",
+        "Python",
+        "CI/CD",
+        "LLM"
+      ],
       "actions": [
         {
-          "label": { "ua": "Зв’язатися", "en": "Get in touch" },
+          "label": {
+            "ua": "Зв’язатися",
+            "en": "Get in touch"
+          },
           "href": "#contacts"
         },
         {
-          "label": { "ua": "Мої проєкти", "en": "My projects" },
+          "label": {
+            "ua": "Мої проєкти",
+            "en": "My projects"
+          },
           "href": "#projects"
         }
       ],
       "portrait": {
-        "ariaLabel": { "$ref": "meta.a11y.photoLabel" },
-        "caption": { "ua": "Місце для фото", "en": "Photo placeholder" },
+        "ariaLabel": {
+          "$ref": "meta.a11y.photoLabel"
+        },
+        "caption": {
+          "ua": "Місце для фото",
+          "en": "Photo placeholder"
+        },
         "glyph": "portrait",
         "chips": [
-          { "slot": 1, "label": "Playwright" },
-          { "slot": 2, "label": "LLM" },
-          { "slot": 3, "label": "CI/CD" }
+          {
+            "slot": 1,
+            "label": "Playwright"
+          },
+          {
+            "slot": 2,
+            "label": "LLM"
+          },
+          {
+            "slot": 3,
+            "label": "CI/CD"
+          }
         ]
       },
       "ticker": {
@@ -92,9 +156,21 @@
     {
       "type": "about",
       "id": "about",
-      "nav": { "ua": "Про мене", "en": "About" },
-      "kicker": { "num": 1, "label": { "ua": "Профіль", "en": "Profile" } },
-      "title": { "ua": "Про мене", "en": "About me" },
+      "nav": {
+        "ua": "Про мене",
+        "en": "About"
+      },
+      "kicker": {
+        "num": 1,
+        "label": {
+          "ua": "Профіль",
+          "en": "Profile"
+        }
+      },
+      "title": {
+        "ua": "Про мене",
+        "en": "About me"
+      },
       "body": {
         "lead": {
           "ua": "Мені 40. Сім років тому я прийшла в IT як тестувальниця веб- і мобільних застосунків, потім виросла до QA-автоматизаторки. Сьогодні я будую автотести та допомагаю компаніям впроваджувати AI-автоматизацію у процеси.",
@@ -109,34 +185,78 @@
       },
       "floral": {
         "motif": "petals",
-        "title": { "ua": "Поза роботою: флористика", "en": "Off the clock: floristry" },
+        "title": {
+          "ua": "Поза роботою: флористика",
+          "en": "Off the clock: floristry"
+        },
         "text": {
           "ua": "Створюю інсталяції з живих квітів — від весільних арок до сезонних вітрин. Це мій спосіб бачити красу в деталях, так само як і в коді.",
           "en": "I create installations from fresh flowers — from wedding arches to seasonal window displays. It’s my way of seeing beauty in details, just like in code."
         }
       },
       "aside": {
-        "title": { "ua": "Стек", "en": "Stack" },
+        "title": {
+          "ua": "Стек",
+          "en": "Stack"
+        },
         "groups": [
           {
-            "key": { "ua": "UI/API", "en": "UI/API" },
-            "tools": ["Playwright", "Selenium", "Appium"]
+            "key": {
+              "ua": "UI/API",
+              "en": "UI/API"
+            },
+            "tools": [
+              "Playwright",
+              "Selenium",
+              "Appium"
+            ]
           },
           {
-            "key": { "ua": "Код", "en": "Code" },
-            "tools": ["Python", "TypeScript", "SQL"]
+            "key": {
+              "ua": "Код",
+              "en": "Code"
+            },
+            "tools": [
+              "Python",
+              "TypeScript",
+              "SQL"
+            ]
           },
           {
-            "key": { "ua": "Дані", "en": "Data" },
-            "tools": ["REST", "GraphQL", "Postman"]
+            "key": {
+              "ua": "Дані",
+              "en": "Data"
+            },
+            "tools": [
+              "REST",
+              "GraphQL",
+              "Postman"
+            ]
           },
           {
-            "key": { "ua": "Процес", "en": "Process" },
-            "tools": ["Git", "Actions", "Docker"]
+            "key": {
+              "ua": "Процес",
+              "en": "Process"
+            },
+            "tools": [
+              "Git",
+              "Actions",
+              "Docker"
+            ]
           },
           {
-            "key": { "ua": "AI", "en": "AI" },
-            "tools": ["LLM API", "RAG", { "ua": "агенти", "en": "agents" }]
+            "key": {
+              "ua": "AI",
+              "en": "AI"
+            },
+            "tools": [
+              "LLM API",
+              "RAG",
+              {
+                "ua": "агенти",
+                "en": "agents"
+              }
+            ]
           }
         ]
       }
@@ -144,54 +264,97 @@
     {
       "type": "services",
       "id": "services",
-      "nav": { "ua": "Послуги", "en": "Services" },
-      "kicker": { "num": 2, "label": { "ua": "Послуги", "en": "Services" } },
-      "title": { "ua": "Послуги", "en": "Services" },
+      "nav": {
+        "ua": "Послуги",
+        "en": "Services"
+      },
+      "kicker": {
+        "num": 2,
+        "label": {
+          "ua": "Послуги",
+          "en": "Services"
+        }
+      },
+      "title": {
+        "ua": "Послуги",
+        "en": "Services"
+      },
       "items": [
         {
           "num": 1,
           "icon": "beaker",
-          "title": { "ua": "Автоматизація тестування", "en": "Test automation" },
+          "title": {
+            "ua": "Автоматизація тестування",
+            "en": "Test automation"
+          },
           "text": {
             "ua": "UI та API автотести (Playwright, Selenium, Appium), інтеграція в CI/CD.",
             "en": "UI and API automated tests (Playwright, Selenium, Appium), CI/CD integration."
           },
-          "tags": ["Playwright", "Appium", "CI/CD"]
+          "tags": [
+            "Playwright",
+            "Appium",
+            "CI/CD"
+          ]
         },
         {
           "num": 2,
           "icon": "checkFrame",
-          "title": { "ua": "QA-аудит і стратегія", "en": "QA audit & strategy" },
+          "title": {
+            "ua": "QA-аудит і стратегія",
+            "en": "QA audit & strategy"
+          },
           "text": {
             "ua": "Оцінка процесів якості, план тестування, метрики та дорожня карта.",
             "en": "Quality process assessment, test plan, metrics and roadmap."
           },
           "tags": [
-            { "ua": "Метрики", "en": "Metrics" },
-            { "ua": "Roadmap", "en": "Roadmap" }
+            {
+              "ua": "Метрики",
+              "en": "Metrics"
+            },
+            {
+              "ua": "Roadmap",
+              "en": "Roadmap"
+            }
           ]
         },
         {
           "num": 3,
           "icon": "bot",
-          "title": { "ua": "AI-автоматизація бізнесу", "en": "AI business automation" },
+          "title": {
+            "ua": "AI-автоматизація бізнесу",
+            "en": "AI business automation"
+          },
           "text": {
             "ua": "Чат-боти, обробка документів та рутинних запитів за допомогою LLM.",
             "en": "Chatbots, document and routine request processing with LLMs."
           },
-          "tags": ["LLM", "RAG"]
+          "tags": [
+            "LLM",
+            "RAG"
+          ]
         },
         {
           "num": 4,
           "icon": "cap",
-          "title": { "ua": "Консультації та навчання", "en": "Consulting & training" },
+          "title": {
+            "ua": "Консультації та навчання",
+            "en": "Consulting & training"
+          },
           "text": {
             "ua": "Менторство для команд і воркшопи з автоматизації та AI-інструментів.",
             "en": "Team mentoring and workshops on automation and AI tools."
           },
           "tags": [
-            { "ua": "Воркшопи", "en": "Workshops" },
-            { "ua": "Менторство", "en": "Mentoring" }
+            {
+              "ua": "Воркшопи",
+              "en": "Workshops"
+            },
+            {
+              "ua": "Менторство",
+              "en": "Mentoring"
+            }
           ]
         }
       ]
@@ -199,34 +362,78 @@
     {
       "type": "projects",
       "id": "projects",
-      "nav": { "ua": "Проєкти", "en": "Projects" },
-      "kicker": { "num": 3, "label": { "ua": "Кейси", "en": "Casework" } },
-      "title": { "ua": "Проєкти", "en": "Projects" },
-      "note": { "ua": "Назви та дані вигадані — це макет.", "en": "Names and data are fictional — this is a mockup." },
+      "nav": {
+        "ua": "Проєкти",
+        "en": "Projects"
+      },
+      "kicker": {
+        "num": 3,
+        "label": {
+          "ua": "Кейси",
+          "en": "Casework"
+        }
+      },
+      "title": {
+        "ua": "Проєкти",
+        "en": "Projects"
+      },
+      "note": {
+        "ua": "Назви та дані вигадані — це макет.",
+        "en": "Names and data are fictional — this is a mockup."
+      },
       "labels": {
-        "result": { "ua": "Результат", "en": "Result" }
+        "result": {
+          "ua": "Результат",
+          "en": "Result"
+        }
       },
       "statuses": {
-        "done": { "label": { "ua": "Завершено", "en": "Completed" } },
-        "active": { "label": { "ua": "Поточний", "en": "Current" } }
+        "done": {
+          "label": {
+            "ua": "Завершено",
+            "en": "Completed"
+          }
+        },
+        "active": {
+          "label": {
+            "ua": "Поточний",
+            "en": "Current"
+          }
+        }
       },
       "industries": {
-        "travel": { "ua": "Туризм", "en": "Travel" },
-        "finance": { "ua": "Фінанси", "en": "Finance" },
-        "travelFinance": { "ua": "Туризм · Фінанси", "en": "Travel · Finance" }
+        "travel": {
+          "ua": "Туризм",
+          "en": "Travel"
+        },
+        "finance": {
+          "ua": "Фінанси",
+          "en": "Finance"
+        },
+        "travelFinance": {
+          "ua": "Туризм · Фінанси",
+          "en": "Travel · Finance"
+        }
       },
       "items": [
         {
           "num": 1,
           "title": "SkyJoy Booking",
           "industry": "travel",
-          "duration": { "ua": "18 місяців", "en": "18 months" },
+          "duration": {
+            "ua": "18 місяців",
+            "en": "18 months"
+          },
           "status": "done",
           "text": {
             "ua": "Автотести мобільного застосунку бронювання авіаквитків (iOS/Android).",
             "en": "Automated tests for a flight booking mobile app (iOS/Android)."
           },
-          "tags": ["Appium", "iOS · Android", "CI"],
+          "tags": [
+            "Appium",
+            "iOS · Android",
+            "CI"
+          ],
           "result": {
             "ua": "Час регресії скорочено з 3 днів до 3 годин.",
             "en": "Regression time cut from 3 days to 3 hours."
@@ -236,13 +443,20 @@
           "num": 2,
           "title": "PayLeaf",
           "industry": "finance",
-          "duration": { "ua": "2 роки", "en": "2 years" },
+          "duration": {
+            "ua": "2 роки",
+            "en": "2 years"
+          },
           "status": "done",
           "text": {
             "ua": "Фреймворк API-тестів для платіжного шлюзу.",
             "en": "API test framework for a payment gateway."
           },
-          "tags": ["REST", "Python", "Pytest"],
+          "tags": [
+            "REST",
+            "Python",
+            "Pytest"
+          ],
           "result": {
             "ua": "Покриття критичних сценаріїв 92%, на 40% менше дефектів у продакшені.",
             "en": "92% critical scenario coverage, 40% fewer production defects."
@@ -252,13 +466,20 @@
           "num": 3,
           "title": "TourNest CRM",
           "industry": "travel",
-          "duration": { "ua": "10 місяців", "en": "10 months" },
+          "duration": {
+            "ua": "10 місяців",
+            "en": "10 months"
+          },
           "status": "done",
           "text": {
             "ua": "Автоматизація тестування інтеграцій з готельними партнерами.",
             "en": "Test automation for hotel partner integrations."
           },
-          "tags": ["API", "Nightly CI", "Reporting"],
+          "tags": [
+            "API",
+            "Nightly CI",
+            "Reporting"
+          ],
           "result": {
             "ua": "Стабільні нічні прогони та швидкий пошук збоїв на боці партнерів.",
             "en": "Stable nightly runs and fast detection of partner-side failures."
@@ -268,13 +489,20 @@
           "num": 4,
           "title": "FinPulse Bank App",
           "industry": "finance",
-          "duration": { "ua": "6 місяців", "en": "6 months" },
+          "duration": {
+            "ua": "6 місяців",
+            "en": "6 months"
+          },
           "status": "done",
           "text": {
             "ua": "Тестування мобільного банкінгу та e2e-автоматизація переказів.",
             "en": "Mobile banking testing and e2e automation of transfers."
           },
-          "tags": ["e2e", "Mobile", "Payments"],
+          "tags": [
+            "e2e",
+            "Mobile",
+            "Payments"
+          ],
           "result": {
             "ua": "Два релізи поспіль без критичних дефектів.",
             "en": "Two consecutive releases with no critical defects."
@@ -284,13 +512,20 @@
           "num": 5,
           "title": "TravelMind AI",
           "industry": "travelFinance",
-          "duration": { "ua": "з 2024, триває", "en": "since 2024, ongoing" },
+          "duration": {
+            "ua": "з 2024, триває",
+            "en": "since 2024, ongoing"
+          },
           "status": "active",
           "text": {
             "ua": "AI-асистент, що автоматизує обробку заявок і відшкодувань турагенції.",
             "en": "AI assistant automating a travel agency’s requests and refunds handling."
           },
-          "tags": ["LLM", "RAG", "Webhooks"],
+          "tags": [
+            "LLM",
+            "RAG",
+            "Webhooks"
+          ],
           "result": {
             "ua": "60% запитів закриваються без участі оператора.",
             "en": "60% of requests resolved without an operator."
@@ -301,41 +536,68 @@
     {
       "type": "contacts",
       "id": "contacts",
-      "nav": { "ua": "Контакти", "en": "Contact" },
-      "kicker": { "num": 4, "label": { "ua": "Зв’язок", "en": "Contact" } },
-      "title": { "ua": "Контакти", "en": "Contact" },
+      "nav": {
+        "ua": "Контакти",
+        "en": "Contact"
+      },
+      "kicker": {
+        "num": 4,
+        "label": {
+          "ua": "Зв’язок",
+          "en": "Contact"
+        }
+      },
+      "title": {
+        "ua": "Контакти",
+        "en": "Contact"
+      },
       "lead": {
         "ua": "Розкажіть про задачу — відповім протягом дня.",
         "en": "Tell me about your task — I’ll reply within a day."
       },
       "action": {
-        "label": { "ua": "Написати лист", "en": "Send an email" },
+        "label": {
+          "ua": "Написати лист",
+          "en": "Send an email"
+        },
         "channel": "email"
       },
       "channels": [
         {
           "id": "email",
           "kind": "email",
-          "label": { "ua": "Email", "en": "Email" },
-          "value": "olena@example.com"
+          "label": {
+            "ua": "Email",
+            "en": "Email"
+          },
+          "value": "reznik.sv.an@gmail.com"
         },
         {
           "id": "phone",
           "kind": "phone",
-          "label": { "ua": "Телефон", "en": "Phone" },
+          "label": {
+            "ua": "Телефон",
+            "en": "Phone"
+          },
           "value": "+38 000 000 00 00"
         },
         {
           "id": "telegram",
           "kind": "url",
-          "label": { "ua": "Telegram", "en": "Telegram" },
+          "label": {
+            "ua": "Telegram",
+            "en": "Telegram"
+          },
           "value": "@olena_qa",
           "href": "https://t.me/example"
         },
         {
           "id": "linkedin",
           "kind": "url",
-          "label": { "ua": "LinkedIn", "en": "LinkedIn" },
+          "label": {
+            "ua": "LinkedIn",
+            "en": "LinkedIn"
+          },
           "value": "linkedin.com/in/olena-kvitka",
           "href": "https://www.linkedin.com/in/example"
         }
@@ -343,7 +605,12 @@
     }
   ],
   "footer": {
-    "holder": { "$ref": "brand.name" },
-    "note": { "ua": "Усі права захищено", "en": "All rights reserved" }
+    "holder": {
+      "$ref": "brand.name"
+    },
+    "note": {
+      "ua": "Усі права захищено",
+      "en": "All rights reserved"
+    }
   }
 }
