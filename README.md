@@ -41,15 +41,18 @@ npx http-server -p 8000
 
 ```
 index.html     оболочка страницы: <div id="app">, meta по умолчанию, <noscript>
+index-dm.html  второй шаблон: визитка IT-архитектора (content-dm.json + design-dm.json)
 editor.html    страница-редактор content.json (открывается отдельно)
 css/editor.css стили редактора (надстройка над css/style.css)
 js/editor.js   логика редактора: загрузка файла, правка на макете, скачивание JSON
 content.json   тексты и данные: meta, brand, chrome, sections, footer
+content-dm.json  данные второго шаблона (та же схема полей, что у content.json)
 design.json    оформление: иконки, тона секций, стили статусов, тайминги анимаций
+design-dm.json оформление второго шаблона: иконки, мотив, флаги collapsible
 js/app.js      рендерер: загрузка JSON, локализация, сборка секций
 js/main.js     интерактив: шапка, reveal, тикер, canvas-сетка, parallax
 css/style.css  стили
-assets/        SVG-ассеты (фавикон, мотив у блока о флористике)
+assets/        SVG-ассеты (фавикон, мотив у блока о флористике, chip.svg для index-dm.html)
 ```
 
 ## Как править контент
@@ -80,6 +83,35 @@ assets/        SVG-ассеты (фавикон, мотив у блока о ф�
 1. JSON валиден — иначе страница покажет сообщение об ошибке вместо контента.
 2. В консоли браузера нет ошибок.
 3. Переключение UA/EN меняет весь текст, включая тикер, подписи и футер; выбор сохраняется после перезагрузки.
+
+## Второй шаблон: index-dm.html
+
+`index-dm.html` — отдельная страница-визитка для IT-специалиста (архитектор / tech lead / team lead, 20+ лет опыта, C#, JavaScript, SQL, Python). Оболочка та же, что у `index.html`, но файлы данных свои: страница указывает их атрибутами на `<html>`:
+
+```html
+<html lang="uk" data-content="content-dm.json" data-design="design-dm.json">
+```
+
+`js/app.js` читает `data-content` и `data-design` (если атрибутов нет — берёт `content.json` и `design.json`, как раньше). Схема полей `content-dm.json` полностью совпадает с `content.json`: `meta`, `brand`, `chrome`, секции `hero / about / services / projects / contacts`, `footer`; редактор `editor.html` открывает его без изменений.
+
+Открыть: <http://localhost:8000/index-dm.html> при запущенном локальном сервере.
+
+Особенности наполнения:
+
+- блок хобби (`about.floral`, мотив `chip`) — семья, физика и микроконтроллеры (ESP32 / STM32);
+- 10 групп навыков в `about.aside.groups` и 9 проектов в `projects.items` — данные те же, но по умолчанию свёрнуты;
+- имена, контакты и цифры в `content-dm.json` — заглушки вымышленного персонажа, заменяются на реальные.
+
+Сворачиваемые блоки включаются токеном в `design-dm.json`:
+
+```json
+"collapsible": { "stack": true, "projects": true }
+```
+
+- `collapsible.stack` — каждая группа навыков рендерится как `<details><summary>` с количеством инструментов; список раскрывается по клику;
+- `collapsible.projects` — у каждого проекта видна шапка (номер, отрасль, название, срок, статус), а описание, теги и результат открываются по клику.
+
+В `design.json` этих флагов нет, поэтому `index.html` выглядит и работает как прежде. Новые иконки услуг (`layers`, `users`, `server`, `code`, `database`) описаны в `design-dm.json`.
 
 ## Редактор content.json
 
