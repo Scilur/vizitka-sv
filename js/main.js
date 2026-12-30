@@ -203,6 +203,12 @@
       if (!ctx) return;
 
       var mesh = cfg(s, 'motion.heroMesh', {});
+      /* Цвета частиц: необязательные токены colors.* (RGB "r, g, b"); иначе — палитра по умолчанию. */
+      var meshColors = cfg(mesh, 'colors', {});
+      var colorLink = cfg(meshColors, 'link', '233,201,209');
+      var colorPointer = cfg(meshColors, 'pointerLink', '127,240,176');
+      var colorAccent = cfg(meshColors, 'accentNode', '196,98,122');
+      var colorNode = cfg(meshColors, 'node', '226,241,233');
       var hero = canvas.parentNode;
       var nodes = [];
       var width = 0;
@@ -268,7 +274,7 @@
             var d2 = dx * dx + dy * dy;
             if (d2 < link2) {
               var t = 1 - Math.sqrt(d2) / linkDist;
-              ctx.strokeStyle = 'rgba(233,201,209,' + (t * linkAlpha).toFixed(3) + ')';
+              ctx.strokeStyle = 'rgba(' + colorLink + ',' + (t * linkAlpha).toFixed(3) + ')';
               ctx.lineWidth = linkWidth;
               ctx.beginPath();
               ctx.moveTo(a.x, a.y);
@@ -288,7 +294,7 @@
             var pd = Math.sqrt(pdx * pdx + pdy * pdy);
             if (pd < pointerRadius && pd > 0.5) {
               var falloff = 1 - pd / pointerRadius;
-              ctx.strokeStyle = 'rgba(127,240,176,' + (falloff * pointerAlpha).toFixed(3) + ')';
+              ctx.strokeStyle = 'rgba(' + colorPointer + ',' + (falloff * pointerAlpha).toFixed(3) + ')';
               ctx.lineWidth = cfg(mesh, 'pointerLink.width', 0.8);
               ctx.beginPath();
               ctx.moveTo(n.x, n.y);
@@ -304,8 +310,8 @@
           ctx.beginPath();
           ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
           ctx.fillStyle = node.accent
-            ? 'rgba(196,98,122,' + (node.a + accentBonus).toFixed(2) + ')'
-            : 'rgba(226,241,233,' + node.a.toFixed(2) + ')';
+            ? 'rgba(' + colorAccent + ',' + (node.a + accentBonus).toFixed(2) + ')'
+            : 'rgba(' + colorNode + ',' + node.a.toFixed(2) + ')';
           ctx.fill();
         }
       }

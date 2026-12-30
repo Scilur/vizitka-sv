@@ -1,8 +1,8 @@
 {
   "meta": {
     "name": "Vizitka DM — design tokens",
-    "version": "1.0.0",
-    "role": "Оформлення шаблону index-dm.html: іконки, тона секцій, згортання колекцій, тайминги анімацій. Тексти — у content-dm.json."
+    "version": "1.1.0",
+    "role": "Оформлення шаблону index-dm.html: іконки, тона секцій, згортання колекцій, кольори й тайминги анімацій (css/dm.css). Тексти — у content-dm.json."
   },
   "formatting": {
     "numberPad": 2,
@@ -130,20 +130,26 @@
     "spotlight": { "enabled": true },
     "heroMesh": {
       "maxDevicePixelRatio": 2,
-      "nodeCount": { "min": 22, "max": 76, "pxPerNode": 16 },
-      "linkDistance": { "minPx": 110, "maxPx": 170, "viewportDivisor": 8 },
-      "linkAlpha": 0.15,
-      "linkWidth": 0.7,
-      "pointerLink": { "radiusPx": 150, "alpha": 0.28, "width": 0.8 },
-      "pointerForce": { "radiusPx": 190, "strength": 0.006 },
-      "velocitySpread": 0.24,
-      "damping": 0.995,
+      "nodeCount": { "min": 16, "max": 58, "pxPerNode": 22 },
+      "linkDistance": { "minPx": 120, "maxPx": 190, "viewportDivisor": 7 },
+      "linkAlpha": 0.11,
+      "linkWidth": 0.6,
+      "pointerLink": { "radiusPx": 160, "alpha": 0.24, "width": 0.7 },
+      "pointerForce": { "radiusPx": 190, "strength": 0.005 },
+      "velocitySpread": 0.16,
+      "damping": 0.994,
       "wrapMarginPx": 20,
-      "nodeRadius": { "min": 0.7, "max": 2 },
-      "nodeAlpha": { "min": 0.22, "max": 0.64 },
-      "accentRatio": 0.16,
-      "accentAlphaBonus": 0.25,
-      "frameStep": { "maxMs": 48, "defaultMs": 16 }
+      "nodeRadius": { "min": 0.6, "max": 1.8 },
+      "nodeAlpha": { "min": 0.16, "max": 0.52 },
+      "accentRatio": 0.12,
+      "accentAlphaBonus": 0.22,
+      "frameStep": { "maxMs": 48, "defaultMs": 16 },
+      "colors": {
+        "link": "53,214,232",
+        "pointerLink": "124,140,255",
+        "accentNode": "124,140,255",
+        "node": "232,240,250"
+      }
     }
   }
 }
