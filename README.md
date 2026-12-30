@@ -41,7 +41,7 @@ npx http-server -p 8000
 
 ```
 index.html     оболочка страницы: <div id="app">, meta по умолчанию, <noscript>
-index-dm.html  второй шаблон: визитка IT-архитектора (content-dm.json + design-dm.json)
+index-dm.html  второй шаблон: визитка IT-архитектора (content-dm.json + design-dm.json + css/dm.css)
 editor.html    страница-редактор content.json (открывается отдельно)
 editor-dm.html редактор второго шаблона: открывает content-dm.json и design-dm.json
 css/editor.css стили редактора (надстройка над css/style.css)
@@ -49,11 +49,13 @@ js/editor.js   логика редактора: загрузка файла, п�
 content.json   тексты и данные: meta, brand, chrome, sections, footer
 content-dm.json  данные второго шаблона (та же схема полей, что у content.json)
 design.json    оформление: иконки, тона секций, стили статусов, тайминги анимаций
-design-dm.json оформление второго шаблона: иконки, мотив, флаги collapsible
+design-dm.json оформление второго шаблона: иконки, мотив, флаги collapsible, цвета частиц
+css/dm.css     отдельная тёмная тема второго шаблона (подключена только в index-dm.html)
 js/app.js      рендерер: загрузка JSON, локализация, сборка секций
 js/main.js     интерактив: шапка, reveal, тикер, canvas-сетка, parallax
 css/style.css  стили
 assets/        SVG-ассеты (фавикон, мотив у блока о флористике, chip.svg для index-dm.html)
+assets/fonts/  локальные шрифты index-dm.html (Space Grotesk, Manrope, Inter, JetBrains Mono)
 ```
 
 ## Как править контент
@@ -96,6 +98,32 @@ assets/        SVG-ассеты (фавикон, мотив у блока о ф�
 `js/app.js` читает `data-content` и `data-design` (если атрибутов нет — берёт `content.json` и `design.json`, как раньше). Схема полей `content-dm.json` полностью совпадает с `content.json`: `meta`, `brand`, `chrome`, секции `hero / about / services / projects / contacts`, `footer`; редактор `editor.html` открывает его без изменений.
 
 Открыть: <http://localhost:8000/index-dm.html> при запущенном локальном сервере.
+
+### Оформление: Neural Architect
+
+Второй шаблон оформлен отдельной темой `css/dm.css` — тёмная navy-палитра, архитектурная сетка, тонкие циановые линии. `index.html` и оба редактора по-прежнему используют `css/style.css`, поэтому их вид не меняется.
+
+Палитра из `css/dm.css`:
+
+| Роль | Цвет |
+|------|------|
+| Основной фон | `#080D18` |
+| Вторичный фон | `#101B2D` |
+| Поверхность / hover | `#17263B` / `#20334C` |
+| Границы | `#263A52` |
+| Акцент основной (циан) | `#35D6E8` |
+| Акцент вторичный (фиолетовый) | `#7C8CFF` |
+| Основной текст | `#E8F0FA` |
+| Вторичный текст | `#91A3BA` |
+| Success / Warning / Error | `#3DDC97` / `#F4B860` / `#FF647C` |
+
+Типографика: заголовки — Space Grotesk (кириллица подхватывает Manrope), основной текст — Inter, технические подписи — JetBrains Mono. Шрифты лежат локально в `assets/fonts` (variable woff2, latin + cyrillic), внешние сети не нужны.
+
+Тона секций: `sectionTone.green` → циановый акцент, `sectionTone.rose` → фиолетовый. Кнопки, чипы, статусы, шапка и фокус-обводка берут акцент из этих тонов.
+
+Анимация частиц в hero настраивается в `design-dm.json` → `motion.heroMesh` — в том числе необязательные цвета `colors.link`, `colors.pointerLink`, `colors.accentNode`, `colors.node` (RGB через запятую). Если их нет (как в `design.json`), `js/main.js` использует прежнюю палитру.
+
+Редактор `editor-dm.html` остаётся светлым рабочим инструментом (`css/style.css` + `css/editor.css`) и правит данные без изменений.
 
 Особенности наполнения:
 

@@ -26,7 +26,7 @@
         "ua": "Дмитро Резнік — програміст і архітектор ПЗ із понад 20 роками досвіду: C#, JavaScript, SQL, Python, технічне лідерство та архітектура складних систем.",
         "en": "Dmytro Reznik — software engineer and architect with 20+ years of experience: C#, JavaScript, SQL, Python, technical leadership and complex system architecture."
       },
-      "themeColor": "#0d271c",
+      "themeColor": "#080d18",
       "favicon": "assets/chip.svg"
     },
     "a11y": {
