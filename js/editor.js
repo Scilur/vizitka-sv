@@ -5,6 +5,13 @@
 (function () {
   'use strict';
 
+  /* Шаблон может указать свои файлы: <html data-content="…" data-design="…" data-page="…" data-icon="…"> */
+  var ROOT = document.documentElement;
+  var CONTENT_FILE = ROOT.getAttribute('data-content') || 'content.json';
+  var DESIGN_FILE = ROOT.getAttribute('data-design') || 'design.json';
+  var PAGE_FILE = ROOT.getAttribute('data-page') || 'index.html';
+  var ICON_FILE = ROOT.getAttribute('data-icon') || 'assets/flower.svg';
+
   /* ---------- запасные токены оформления (если design.json недоступен, напр. file://) ---------- */
   var FALLBACK_DESIGN = {
     formatting: { numberPad: 2, toolSeparator: ' · ' },
@@ -21,7 +28,8 @@
       chips: { dot: true }
     },
     images: {
-      petals: { src: 'assets/petals.svg', width: 46, height: 46 }
+      petals: { src: 'assets/petals.svg', width: 46, height: 46 },
+      chip: { src: 'assets/chip.svg', width: 46, height: 46 }
     },
     icons: {
       beaker: {
@@ -58,6 +66,44 @@
           { tag: 'circle', cx: 12, cy: 8, r: 3.6 },
           { tag: 'path', d: 'M4.5 20.5c0-4.1 3.4-6.6 7.5-6.6s7.5 2.5 7.5 6.6' }
         ]
+      },
+      layers: {
+        viewBox: '0 0 24 24', strokeWidth: 1.6,
+        shapes: [
+          { tag: 'path', d: 'M12 3l9 5-9 5-9-5z' },
+          { tag: 'path', d: 'M3 12.5l9 5 9-5' },
+          { tag: 'path', d: 'M3 17l9 5 9-5' }
+        ]
+      },
+      users: {
+        viewBox: '0 0 24 24', strokeWidth: 1.6,
+        shapes: [
+          { tag: 'circle', cx: 9, cy: 8, r: 3 },
+          { tag: 'path', d: 'M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5' },
+          { tag: 'path', d: 'M16 5.3a3 3 0 0 1 0 5.4M17.6 14.8c2 .7 3.4 2.5 3.4 5.2' }
+        ]
+      },
+      server: {
+        viewBox: '0 0 24 24', strokeWidth: 1.6,
+        shapes: [
+          { tag: 'rect', x: 4, y: 4, width: 16, height: 7, rx: 2 },
+          { tag: 'rect', x: 4, y: 13, width: 16, height: 7, rx: 2 },
+          { tag: 'path', d: 'M8 7.5h.01M8 16.5h.01M12 7.5h4M12 16.5h4' }
+        ]
+      },
+      code: {
+        viewBox: '0 0 24 24', strokeWidth: 1.6,
+        shapes: [
+          { tag: 'path', d: 'M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14' }
+        ]
+      },
+      database: {
+        viewBox: '0 0 24 24', strokeWidth: 1.6,
+        shapes: [
+          { tag: 'ellipse', cx: 12, cy: 5, rx: 7, ry: 3 },
+          { tag: 'path', d: 'M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5' },
+          { tag: 'path', d: 'M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6' }
+        ]
       }
     }
   };
@@ -65,7 +111,7 @@
   var state = {
     data: null,
     loadedJson: '',
-    fileName: 'content.json',
+    fileName: CONTENT_FILE,
     lang: 'ua',
     design: clone(FALLBACK_DESIGN),
     undo: [],
@@ -973,7 +1019,7 @@
                 '<span class="ed-color-wrap">' + inp(['meta', 'seo', 'themeColor'], seo.themeColor == null ? '' : seo.themeColor, { cls: 'ed-inp--mono', color: true, placeholder: '#0d271c', aria: 'themeColor' }) + '<i class="ed-swatch" style="background:' + esc(seo.themeColor || 'transparent') + '"></i></span>',
                 'meta.seo.themeColor') +
               field('Фавиконка (favicon)',
-                inp(['meta', 'seo', 'favicon'], seo.favicon == null ? '' : seo.favicon, { cls: 'ed-inp--mono', placeholder: 'assets/flower.svg', aria: 'favicon' }),
+                inp(['meta', 'seo', 'favicon'], seo.favicon == null ? '' : seo.favicon, { cls: 'ed-inp--mono', placeholder: ICON_FILE, aria: 'favicon' }),
                 'meta.seo.favicon') +
               field('Версия данных (version)',
                 inp(['meta', 'version'], m.version == null ? '' : m.version, { cls: 'ed-inp--mono', placeholder: '4.0.0', aria: 'version' }),
@@ -1115,22 +1161,22 @@
         '<span class="hero-glow glow-1" aria-hidden="true"></span>' +
         '<span class="hero-glow glow-2" aria-hidden="true"></span>' +
         '<div class="container ed-intro-inner">' +
-          '<p class="eyebrow">content.json · редактор</p>' +
+          '<p class="eyebrow">' + esc(CONTENT_FILE) + ' · редактор</p>' +
           '<h1>Редактор <span class="ed-accent">визитки</span></h1>' +
           '<p class="lead ed-intro-lead">Загрузите файл с данными, правьте тексты и коллекции прямо на макете визитки, затем скачайте обновлённый JSON.</p>' +
           '<ol class="ed-steps">' +
-            '<li class="ed-step"><span class="ed-step-num">01</span><strong>Загрузите JSON</strong><span>Нажмите кнопку ниже и выберите <code>content.json</code> из папки проекта — или перетащите файл в окно.</span></li>' +
+            '<li class="ed-step"><span class="ed-step-num">01</span><strong>Загрузите JSON</strong><span>Нажмите кнопку ниже и выберите <code>' + esc(CONTENT_FILE) + '</code> из папки проекта — или перетащите файл в окно.</span></li>' +
             '<li class="ed-step"><span class="ed-step-num">02</span><strong>Правьте на макете</strong><span>Структура повторяет визитку: видно, какой блок страницы меняется. Язык текста переключается в верхней панели.</span></li>' +
-            '<li class="ed-step"><span class="ed-step-num">03</span><strong>Скачайте новый JSON</strong><span>Кнопка «Скачать JSON» появится вверху и внизу. Замените им файл <code>content.json</code> в проекте.</span></li>' +
+            '<li class="ed-step"><span class="ed-step-num">03</span><strong>Скачайте новый JSON</strong><span>Кнопка «Скачать JSON» появится вверху и внизу. Замените им файл <code>' + esc(CONTENT_FILE) + '</code> в проекте.</span></li>' +
           '</ol>' +
           '<div class="ed-drop" id="ed-drop">' +
             '<button type="button" class="btn primary ed-bigbtn" data-action="load-json">Загрузить JSON с данными</button>' +
-            '<p class="ed-drop-hint">или перетащите <code>content.json</code> сюда · файл читается и сохраняется только в вашем браузере, без отправки в сеть</p>' +
+            '<p class="ed-drop-hint">или перетащите <code>' + esc(CONTENT_FILE) + '</code> сюда · файл читается и сохраняется только в вашем браузере, без отправки в сеть</p>' +
           '</div>' +
           (state.loadError
             ? '<div class="ed-error" role="alert"><strong>Не удалось загрузить файл.</strong><span>' + esc(state.loadError) + '</span></div>'
             : '') +
-          '<p class="ed-intro-foot">Файл данных лежит в корне проекта рядом с <code>index.html</code>. <a href="index.html">Открыть визитку →</a></p>' +
+          '<p class="ed-intro-foot">Файл данных лежит в корне проекта рядом с <code>' + esc(PAGE_FILE) + '</code>. <a href="' + esc(PAGE_FILE) + '">Открыть визитку →</a></p>' +
         '</div>' +
       '</section>';
   }
@@ -1150,8 +1196,8 @@
     return '' +
       '<header class="ed-bar">' +
         '<div class="container ed-bar-inner">' +
-          '<a class="ed-bar-brand" href="index.html" title="Открыть саму визитку">' +
-            '<img src="assets/flower.svg" alt="" width="26" height="26">' +
+          '<a class="ed-bar-brand" href="' + esc(PAGE_FILE) + '" title="Открыть саму визитку">' +
+            '<img src="' + esc(ICON_FILE) + '" alt="" width="26" height="26">' +
             '<span class="ed-bar-title">Редактор визитки</span>' +
           '</a>' +
           '<span class="ed-status' + (dirty ? ' is-dirty' : '') + '" id="ed-status"><i aria-hidden="true"></i><span>' + esc(status) + '</span></span>' +
@@ -1791,7 +1837,7 @@
     }
     var problems = validateContent(parsed);
     if (problems.length) {
-      state.loadError = 'Файл «' + name + '» не похож на content.json визитки:\n— ' + problems.join('\n— ');
+      state.loadError = 'Файл «' + name + '» не похож на файл данных визитки (ожидается формат ' + CONTENT_FILE + '):\n— ' + problems.join('\n— ');
       if (state.data) toast('Файл не подходит: ' + problems[0], { type: 'error' }); else render();
       return;
     }
@@ -1811,7 +1857,7 @@
 
   function loadFile(file) {
     if (!file) return;
-    var name = file.name || 'content.json';
+    var name = file.name || CONTENT_FILE;
     if (state.data && isDirty()) {
       if (!window.confirm('В редакторе есть несохранённые правки. Загрузить новый файл и потерять их?')) return;
     }
@@ -1962,7 +2008,7 @@
   function loadDesign() {
     return new Promise(function (resolve) {
       if (typeof fetch !== 'function' || !/^https?:$/.test(window.location.protocol)) { resolve(); return; }
-      fetch('design.json', { cache: 'no-store' })
+      fetch(DESIGN_FILE, { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (d) { if (d && typeof d === 'object') state.design = d; resolve(); })
         .catch(function () { resolve(); });
