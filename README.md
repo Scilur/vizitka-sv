@@ -45,6 +45,7 @@ index-dm.html  второй шаблон: визитка IT-архитектор
 editor.html    страница-редактор content.json (открывается отдельно)
 editor-dm.html редактор второго шаблона: открывает content-dm.json и design-dm.json
 css/editor.css стили редактора (надстройка над css/style.css)
+css/editor-dm.css тёмная тема редактора editor-dm.html (надстройка над css/dm.css + css/editor.css)
 js/editor.js   логика редактора: загрузка файла, правка на макете, скачивание JSON
 content.json   тексты и данные: meta, brand, chrome, sections, footer
 content-dm.json  данные второго шаблона (та же схема полей, что у content.json)
@@ -123,7 +124,7 @@ assets/fonts/  локальные шрифты index-dm.html (Space Grotesk, Man
 
 Анимация частиц в hero настраивается в `design-dm.json` → `motion.heroMesh` — в том числе необязательные цвета `colors.link`, `colors.pointerLink`, `colors.accentNode`, `colors.node` (RGB через запятую). Если их нет (как в `design.json`), `js/main.js` использует прежнюю палитру.
 
-Редактор `editor-dm.html` остаётся светлым рабочим инструментом (`css/style.css` + `css/editor.css`) и правит данные без изменений.
+Редактор `editor-dm.html` оформлен в той же тёмной теме: подключает `css/dm.css` + `css/editor.css` и слой переопределений `css/editor-dm.css` (палитра, шрифты, поля, кнопки, панели, тост). `css/editor.css` остаётся общим: `editor-dm.css` только переназначает старые переменные на токены `dm.css` и точечно красит элементы. `editor.html` по-прежнему светлый (`css/style.css` + `css/editor.css`).
 
 Особенности наполнения:
 
@@ -153,7 +154,7 @@ assets/fonts/  локальные шрифты index-dm.html (Space Grotesk, Man
 
 Файл читается и сохраняется только в браузере, ничего не отправляется в сеть. Есть отмена и повтор шагов (Ctrl+Z / Ctrl+Y), скачивание по Ctrl+S и предупреждение при закрытии вкладки с несохранёнными правками.
 
-Для второго шаблона есть такой же редактор — `editor-dm.html` (<http://localhost:8000/editor-dm.html>). Он устроен так же, но по умолчанию работает с `content-dm.json`, берёт иконки, мотивы и стили из `design-dm.json` и сохраняет файл под именем `content-dm.json`. `js/editor.js` читает настройки из атрибутов `<html>`:
+Для второго шаблона есть такой же редактор — `editor-dm.html` (<http://localhost:8000/editor-dm.html>). Он устроен так же, но по умолчанию работает с `content-dm.json`, берёт иконки, мотивы и стили из `design-dm.json`, сохраняет файл под именем `content-dm.json` и оформлен в тёмной теме `index-dm.html` (`css/dm.css` + `css/editor.css` + `css/editor-dm.css`). `js/editor.js` читает настройки из атрибутов `<html>`:
 
 ```html
 <html lang="ru" data-content="content-dm.json" data-design="design-dm.json" data-page="index-dm.html" data-icon="assets/chip.svg">
