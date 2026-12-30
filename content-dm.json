@@ -1,0 +1,966 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "defaultLanguage": "ua",
+    "legacyLanguageCodes": {
+      "uk": "ua"
+    },
+    "languages": [
+      {
+        "code": "ua",
+        "label": "UA",
+        "htmlLang": "uk"
+      },
+      {
+        "code": "en",
+        "label": "EN",
+        "htmlLang": "en"
+      }
+    ],
+    "seo": {
+      "title": {
+        "ua": "Дмитро Резнік — Software Architect & Tech Lead",
+        "en": "Dmytro Reznik — Software Architect & Tech Lead"
+      },
+      "description": {
+        "ua": "Дмитро Резнік — програміст і архітектор ПЗ із понад 20 роками досвіду: C#, JavaScript, SQL, Python, технічне лідерство та архітектура складних систем.",
+        "en": "Dmytro Reznik — software engineer and architect with 20+ years of experience: C#, JavaScript, SQL, Python, technical leadership and complex system architecture."
+      },
+      "themeColor": "#0d271c",
+      "favicon": "assets/chip.svg"
+    },
+    "a11y": {
+      "navLabel": {
+        "ua": "Основна навігація",
+        "en": "Main navigation"
+      },
+      "languageGroupLabel": {
+        "ua": "Мова",
+        "en": "Language"
+      },
+      "stackPanelLabel": {
+        "ua": "Навички та стек",
+        "en": "Skills and stack"
+      },
+      "photoLabel": {
+        "ua": "Місце для фото",
+        "en": "Photo placeholder"
+      }
+    }
+  },
+  "brand": {
+    "href": "#top",
+    "mark": {
+      "ua": "ДР",
+      "en": "DR"
+    },
+    "name": {
+      "ua": "Дмитро Резнік",
+      "en": "Dmytro Reznik"
+    }
+  },
+  "chrome": {
+    "skipLink": {
+      "href": "#main",
+      "label": {
+        "ua": "Перейти до змісту",
+        "en": "Skip to content"
+      }
+    }
+  },
+  "sections": [
+    {
+      "type": "hero",
+      "id": "top",
+      "titleId": "hero-title",
+      "status": {
+        "label": {
+          "ua": "Відкритий до нових проєктів і консультацій",
+          "en": "Open to new projects and consulting"
+        }
+      },
+      "eyebrow": {
+        "ua": "Software Architect · Tech Lead · 20+ років у розробці",
+        "en": "Software Architect · Tech Lead · 20+ years in software"
+      },
+      "title": {
+        "$ref": "brand.name"
+      },
+      "lead": {
+        "ua": "Проєктую та будую складні системи понад 20 років: від C#/.NET і JavaScript до SQL та Python. Був розробником, технічним лідером, тімлідом і архітектором — допомагаю командам перетворювати хаос вимог на надійну архітектуру й працюючий продукт.",
+        "en": "I have been designing and building complex systems for over 20 years: from C#/.NET and JavaScript to SQL and Python. I have worked as a developer, tech lead, team lead and architect — helping teams turn chaotic requirements into reliable architecture and a working product."
+      },
+      "quickStack": [
+        "C#",
+        ".NET",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "Python"
+      ],
+      "actions": [
+        {
+          "label": {
+            "ua": "Зв’язатися",
+            "en": "Get in touch"
+          },
+          "href": "#contacts"
+        },
+        {
+          "label": {
+            "ua": "Мої проєкти",
+            "en": "My projects"
+          },
+          "href": "#projects"
+        }
+      ],
+      "portrait": {
+        "ariaLabel": {
+          "$ref": "meta.a11y.photoLabel"
+        },
+        "caption": {
+          "ua": "Місце для фото",
+          "en": "Photo placeholder"
+        },
+        "glyph": "portrait",
+        "chips": [
+          {
+            "slot": 1,
+            "label": "C# · .NET"
+          },
+          {
+            "slot": 2,
+            "label": "Python"
+          },
+          {
+            "slot": 3,
+            "label": {
+              "ua": "20+ років",
+              "en": "20+ years"
+            }
+          }
+        ]
+      },
+      "ticker": {
+        "items": [
+          "C#",
+          ".NET 8",
+          "ASP.NET Core",
+          "JavaScript",
+          "TypeScript",
+          "React",
+          "Node.js",
+          "SQL Server",
+          "PostgreSQL",
+          "Python",
+          "Docker",
+          "Kubernetes",
+          "Azure",
+          "AWS",
+          "Kafka",
+          "Redis",
+          "gRPC",
+          "DDD",
+          "CQRS",
+          "Microservices",
+          "Event-driven",
+          "CI/CD",
+          "ESP32",
+          "STM32"
+        ]
+      }
+    },
+    {
+      "type": "about",
+      "id": "about",
+      "nav": {
+        "ua": "Про мене",
+        "en": "About"
+      },
+      "kicker": {
+        "num": 1,
+        "label": {
+          "ua": "Профіль",
+          "en": "Profile"
+        }
+      },
+      "title": {
+        "ua": "Про мене",
+        "en": "About me"
+      },
+      "body": {
+        "lead": {
+          "ua": "Понад 20 років в IT: починав у 2003-му як C#-розробник, виріс до senior-інженера, тех-лідера, тімліда й архітектора. Проходив проєкти від невеликих продуктових команд до enterprise-платформ із десятками сервісів.",
+          "en": "More than 20 years in IT: started in 2003 as a C# developer and grew into a senior engineer, tech lead, team lead and architect. I have worked across projects from small product teams to enterprise platforms with dozens of services."
+        },
+        "paragraphs": [
+          {
+            "ua": "Мій основний інструментарій — C#/.NET, JavaScript/TypeScript, SQL і Python. Обираю технології під задачу: де потрібна надійність транзакцій — SQL і .NET, де швидка автоматизація — Python, де інтерфейс — сучасний JS.",
+            "en": "My core toolkit is C#/.NET, JavaScript/TypeScript, SQL and Python. I choose technology for the problem: transactional reliability calls for SQL and .NET, quick automation calls for Python, and modern JS handles the interface."
+          },
+          {
+            "ua": "Як архітектор відповідаю за межі систем, контракти інтеграцій, еволюцію даних і технічний борг. Як тімлід — за людей: онбординг, code review, менторство, прозорі процеси та якість релізів.",
+            "en": "As an architect I am responsible for system boundaries, integration contracts, data evolution and technical debt. As a team lead I am responsible for people: onboarding, code review, mentoring, transparent processes and release quality."
+          },
+          {
+            "ua": "Працював у fintech, e-commerce, телекомі, логістиці, енергетиці та охороні здоров’я. Люблю складні предметні області, де архітектура вирішує бізнес-задачу, а не навпаки.",
+            "en": "I have worked in fintech, e-commerce, telecom, logistics, energy and healthcare. I enjoy complex domains where architecture solves a business problem, not the other way round."
+          }
+        ]
+      },
+      "floral": {
+        "motif": "chip",
+        "title": {
+          "ua": "Поза роботою: сім’я, фізика та мікроконтролери",
+          "en": "Off the clock: family, physics and microcontrollers"
+        },
+        "text": {
+          "ua": "Найбільша цінність — сім’я. У вільний час читаю фізику, збираю схеми на ESP32 і STM32, паяю датчики та розумний дім на столі. Фізика вчить думати про системи з перших принципів — це добре допомагає і в архітектурі.",
+          "en": "Family comes first. In my free time I read physics, build circuits on ESP32 and STM32, solder sensors and a smart home on my desk. Physics teaches first-principles systems thinking — which helps a lot in architecture too."
+        }
+      },
+      "aside": {
+        "title": {
+          "ua": "Навички",
+          "en": "Skills"
+        },
+        "groups": [
+          {
+            "key": {
+              "ua": "Мови програмування",
+              "en": "Languages"
+            },
+            "tools": [
+              "C#",
+              "JavaScript",
+              "TypeScript",
+              "SQL",
+              "Python",
+              "C/C++"
+            ]
+          },
+          {
+            "key": {
+              "ua": "Backend · .NET",
+              "en": "Backend · .NET"
+            },
+            "tools": [
+              "ASP.NET Core",
+              "Entity Framework Core",
+              "Dapper",
+              "gRPC",
+              "REST API",
+              "SignalR",
+              "RabbitMQ",
+              "MassTransit"
+            ]
+          },
+          {
+            "key": {
+              "ua": "Frontend",
+              "en": "Frontend"
+            },
+            "tools": [
+              "React",
+              "Angular",
+              "Vue",
+              "Next.js",
+              "Node.js",
+              "HTML/CSS",
+              "Web Components"
+            ]
+          },
+          {
+            "key": {
+              "ua": "Дані та сховища",
+              "en": "Data & storage"
+            },
+            "tools": [
+              "MS SQL Server",
+              "PostgreSQL",
+              "Oracle",
+              "MongoDB",
+              "Redis",
+              "ClickHouse",
+              "Kafka",
+              "T-SQL"
+            ]
+          },
+          {
+            "key": {
+              "ua": "Архітектура",
+              "en": "Architecture"
+            },
+            "tools": [
+              "DDD",
+              "CQRS",
+              "Event Sourcing",
+              "Clean Architecture",
+              "Microservices",
+              "Modular Monolith",
+              "Event-driven",
+              "C4 model",
+              "ADR"
+            ]
+          },
+          {
+            "key": {
+              "ua": "DevOps і хмара",
+              "en": "DevOps & cloud"
+            },
+            "tools": [
+              "Docker",
+              "Kubernetes",
+              "Azure",
+              "AWS",
+              "Terraform",
+              "GitHub Actions",
+              "Azure DevOps",
+              "Prometheus",
+              "Grafana"
+            ]
+          },
+          {
+            "key": {
+              "ua": "Python",
+              "en": "Python"
+            },
+            "tools": [
+              "FastAPI",
+              "Pandas",
+              "NumPy",
+              "Pytest",
+              "Airflow",
+              "Playwright",
+              {
+                "ua": "автоматизація процесів",
+                "en": "process automation"
+              }
+            ]
+          },
+          {
+            "key": {
+              "ua": "Якість",
+              "en": "Quality"
+            },
+            "tools": [
+              "xUnit",
+              "NUnit",
+              "Testcontainers",
+              "TDD",
+              "BDD",
+              "SonarQube",
+              {
+                "ua": "навантажувальне тестування",
+                "en": "load testing"
+              }
+            ]
+          },
+          {
+            "key": {
+              "ua": "Лідерство",
+              "en": "Leadership"
+            },
+            "tools": [
+              {
+                "ua": "технічне лідерство",
+                "en": "tech leadership"
+              },
+              {
+                "ua": "менторство",
+                "en": "mentoring"
+              },
+              "Scrum",
+              "Kanban",
+              "Code review",
+              {
+                "ua": "планування та оцінка",
+                "en": "planning & estimation"
+              },
+              {
+                "ua": "найм команди",
+                "en": "hiring"
+              },
+              {
+                "ua": "робота зі стейкхолдерами",
+                "en": "stakeholder management"
+              }
+            ]
+          },
+          {
+            "key": {
+              "ua": "Embedded · хобі",
+              "en": "Embedded · hobby"
+            },
+            "tools": [
+              "ESP32",
+              "STM32",
+              "Arduino",
+              "MicroPython",
+              "PlatformIO",
+              "I2C / SPI / UART",
+              "KiCad"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "services",
+      "id": "services",
+      "nav": {
+        "ua": "Послуги",
+        "en": "Services"
+      },
+      "kicker": {
+        "num": 2,
+        "label": {
+          "ua": "Послуги",
+          "en": "Services"
+        }
+      },
+      "title": {
+        "ua": "Послуги",
+        "en": "Services"
+      },
+      "items": [
+        {
+          "num": 1,
+          "icon": "layers",
+          "title": {
+            "ua": "Архітектура систем",
+            "en": "System architecture"
+          },
+          "text": {
+            "ua": "Проєктую архітектуру з нуля або перевожу легасі на керовану еволюцію: межі доменів, контракти, надійність, масштабування.",
+            "en": "I design architecture from scratch or move legacy systems onto a managed evolution path: domain boundaries, contracts, reliability, scaling."
+          },
+          "tags": [
+            "DDD",
+            "CQRS",
+            "Microservices"
+          ]
+        },
+        {
+          "num": 2,
+          "icon": "users",
+          "title": {
+            "ua": "Технічне лідерство",
+            "en": "Technical leadership"
+          },
+          "text": {
+            "ua": "Супроводжу команду як tech lead і team lead: технічні рішення, code review, менторство, онбординг і якість релізів.",
+            "en": "I support teams as tech lead and team lead: technical decisions, code review, mentoring, onboarding and release quality."
+          },
+          "tags": [
+            {
+              "ua": "Менторство",
+              "en": "Mentoring"
+            },
+            {
+              "ua": "Code review",
+              "en": "Code review"
+            },
+            {
+              "ua": "Процеси",
+              "en": "Processes"
+            }
+          ]
+        },
+        {
+          "num": 3,
+          "icon": "server",
+          "title": {
+            "ua": "Backend на C#/.NET",
+            "en": "C#/.NET backend"
+          },
+          "text": {
+            "ua": "Сервіси й API на ASP.NET Core: висока продуктивність, транзакції, інтеграції, фонові обробники та надійність під навантаженням.",
+            "en": "Services and APIs on ASP.NET Core: high performance, transactions, integrations, background processing and reliability under load."
+          },
+          "tags": [
+            ".NET 8",
+            "ASP.NET Core",
+            "gRPC"
+          ]
+        },
+        {
+          "num": 4,
+          "icon": "code",
+          "title": {
+            "ua": "Full-stack на JavaScript",
+            "en": "JavaScript full-stack"
+          },
+          "text": {
+            "ua": "Інтерфейси на React, Angular і Next.js та сервіси на Node.js. Зв’язок фронтенду з бекендом без сюрпризів.",
+            "en": "Interfaces with React, Angular and Next.js plus Node.js services. Frontend and backend connected without surprises."
+          },
+          "tags": [
+            "TypeScript",
+            "React",
+            "Node.js"
+          ]
+        },
+        {
+          "num": 5,
+          "icon": "database",
+          "title": {
+            "ua": "Дані та SQL",
+            "en": "Data & SQL"
+          },
+          "text": {
+            "ua": "Проєктування схем, оптимізація запитів, міграції, звітність, DWH і стрімінг даних через Kafka.",
+            "en": "Schema design, query optimisation, migrations, reporting, DWH and data streaming with Kafka."
+          },
+          "tags": [
+            "SQL Server",
+            "PostgreSQL",
+            "Kafka"
+          ]
+        },
+        {
+          "num": 6,
+          "icon": "bot",
+          "title": {
+            "ua": "Python-автоматизація",
+            "en": "Python automation"
+          },
+          "text": {
+            "ua": "Скрипти, ETL, інтеграції, тестові фреймворки та внутрішні інструменти на Python, які економлять години рутини.",
+            "en": "Scripts, ETL, integrations, test frameworks and internal tools in Python that save hours of routine work."
+          },
+          "tags": [
+            "Python",
+            "FastAPI",
+            "Pandas"
+          ]
+        },
+        {
+          "num": 7,
+          "icon": "checkFrame",
+          "title": {
+            "ua": "Аудит коду й архітектури",
+            "en": "Code & architecture audit"
+          },
+          "text": {
+            "ua": "Незалежна оцінка архітектури, технічного боргу та процесів розробки з планом покращень і пріоритетами.",
+            "en": "An independent review of architecture, technical debt and development processes with an improvement plan and priorities."
+          },
+          "tags": [
+            {
+              "ua": "Аудит",
+              "en": "Audit"
+            },
+            {
+              "ua": "Ризики",
+              "en": "Risks"
+            },
+            "Roadmap"
+          ]
+        },
+        {
+          "num": 8,
+          "icon": "cap",
+          "title": {
+            "ua": "Консультації та навчання",
+            "en": "Consulting & training"
+          },
+          "text": {
+            "ua": "Воркшопи для команди з архітектури, C#/.NET, SQL і Python, підготовка технічних лідерів і менторство.",
+            "en": "Team workshops on architecture, C#/.NET, SQL and Python, technical leadership coaching and mentoring."
+          },
+          "tags": [
+            {
+              "ua": "Воркшопи",
+              "en": "Workshops"
+            },
+            {
+              "ua": "Менторство",
+              "en": "Mentoring"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "projects",
+      "id": "projects",
+      "nav": {
+        "ua": "Проєкти",
+        "en": "Projects"
+      },
+      "kicker": {
+        "num": 3,
+        "label": {
+          "ua": "Кейси",
+          "en": "Casework"
+        }
+      },
+      "title": {
+        "ua": "Проєкти",
+        "en": "Projects"
+      },
+      "note": {
+        "ua": "Назви компаній і цифри вигадані — це шаблон. Натисніть на проєкт, щоб розгорнути опис.",
+        "en": "Company names and numbers are fictional — this is a template. Click a project to expand its description."
+      },
+      "labels": {
+        "result": {
+          "ua": "Результат",
+          "en": "Result"
+        }
+      },
+      "statuses": {
+        "done": {
+          "label": {
+            "ua": "Завершено",
+            "en": "Completed"
+          }
+        },
+        "active": {
+          "label": {
+            "ua": "Поточний",
+            "en": "Current"
+          }
+        }
+      },
+      "industries": {
+        "fintech": {
+          "ua": "Фінтех",
+          "en": "Fintech"
+        },
+        "ecommerce": {
+          "ua": "E-commerce",
+          "en": "E-commerce"
+        },
+        "telecom": {
+          "ua": "Телеком",
+          "en": "Telecom"
+        },
+        "logistics": {
+          "ua": "Логістика",
+          "en": "Logistics"
+        },
+        "energy": {
+          "ua": "Енергетика",
+          "en": "Energy"
+        },
+        "healthcare": {
+          "ua": "Охорона здоров’я",
+          "en": "Healthcare"
+        },
+        "iot": {
+          "ua": "IoT · embedded",
+          "en": "IoT · embedded"
+        }
+      },
+      "items": [
+        {
+          "num": 1,
+          "title": "Atlas Core Banking",
+          "industry": "fintech",
+          "duration": {
+            "ua": "3 роки",
+            "en": "3 years"
+          },
+          "status": "done",
+          "text": {
+            "ua": "Платформа для розрахунків і кредитних продуктів банку: 40+ мікросервісів на .NET, подієва шина на Kafka, CQRS для операційних даних. Відповідав за архітектуру, межі доменів, контракти інтеграцій і технічне рішення з еволюції легасі-моноліту.",
+            "en": "Settlement and lending platform for a bank: 40+ .NET microservices, a Kafka event bus and CQRS for operational data. Owned the architecture, domain boundaries, integration contracts and the technical decision on evolving the legacy monolith."
+          },
+          "tags": [
+            ".NET",
+            "Kafka",
+            "CQRS",
+            "SQL Server"
+          ],
+          "result": {
+            "ua": "Час випуску нового продукту скоротився з 4 місяців до 6 тижнів; доступність — 99,95%.",
+            "en": "Time to launch a new product dropped from 4 months to 6 weeks; availability — 99.95%."
+          }
+        },
+        {
+          "num": 2,
+          "title": "Nova Market Replatform",
+          "industry": "ecommerce",
+          "duration": {
+            "ua": "2 роки",
+            "en": "2 years"
+          },
+          "status": "done",
+          "text": {
+            "ua": "Міграція великого онлайн-маркетплейсу з моноліту на модульний моноліт і React-фронтенд. Керував командою з 9 розробників як тімлід і архітектор: планування, code review, найм трьох інженерів.",
+            "en": "Migration of a large online marketplace from a monolith to a modular monolith with a React frontend. Led a team of 9 developers as team lead and architect: planning, code review, hired three engineers."
+          },
+          "tags": [
+            "React",
+            "TypeScript",
+            "Modular Monolith",
+            "PostgreSQL"
+          ],
+          "result": {
+            "ua": "Конверсія зросла на 18%, час завантаження каталогу — з 4,2 с до 1,1 с.",
+            "en": "Conversion grew by 18%, catalog load time went from 4.2 s to 1.1 s."
+          }
+        },
+        {
+          "num": 3,
+          "title": "GridSense Telemetry",
+          "industry": "energy",
+          "duration": {
+            "ua": "18 місяців",
+            "en": "18 months"
+          },
+          "status": "done",
+          "text": {
+            "ua": "Система збору телеметрії зі 120 000 розумних лічильників: прийом подій, потокова обробка, візуалізація споживання. Стек: .NET, Kafka, ClickHouse, React, Kubernetes. Розробив архітектуру приймального шару й модель даних.",
+            "en": "Telemetry system for 120,000 smart meters: event ingestion, stream processing, consumption visualisation. Stack: .NET, Kafka, ClickHouse, React, Kubernetes. Designed the ingestion layer architecture and the data model."
+          },
+          "tags": [
+            ".NET",
+            "Kafka",
+            "ClickHouse",
+            "Kubernetes"
+          ],
+          "result": {
+            "ua": "Обробка 50 тис. подій за секунду; збір даних для звітності скоротився з ночі до 5 хвилин.",
+            "en": "50k events per second processed; reporting data collection cut from overnight to 5 minutes."
+          }
+        },
+        {
+          "num": 4,
+          "title": "Orbit Telecom BSS",
+          "industry": "telecom",
+          "duration": {
+            "ua": "12 місяців",
+            "en": "12 months"
+          },
+          "status": "done",
+          "text": {
+            "ua": "Модернізація білінгової системи оператора зв’язку: виділення доменів тарифів, платежів і абонентів, перехід на REST/gRPC-контракти. Проводив аудит коду, навчав команду DDD і готував ADR.",
+            "en": "Modernisation of a telecom operator’s billing system: extracting tariff, payment and subscriber domains, moving to REST/gRPC contracts. Ran code audits, taught the team DDD and authored ADRs."
+          },
+          "tags": [
+            "DDD",
+            "gRPC",
+            "Oracle",
+            "ASP.NET Core"
+          ],
+          "result": {
+            "ua": "Кількість інцидентів у білінгу зменшилась на 35%, релізи — щотижня.",
+            "en": "Billing incidents down 35%, releases every week."
+          }
+        },
+        {
+          "num": 5,
+          "title": "FreightLine TMS",
+          "industry": "logistics",
+          "duration": {
+            "ua": "10 місяців",
+            "en": "10 months"
+          },
+          "status": "done",
+          "text": {
+            "ua": "Транспортна система для диспетчерів і водіїв: планування рейсів, трекінг, документообіг. Як архітектор інтегрував 12 зовнішніх API і побудував фонову обробку на RabbitMQ; як team lead вів команду з 6 людей.",
+            "en": "Transportation system for dispatchers and drivers: route planning, tracking, document flow. As architect I integrated 12 external APIs and built background processing on RabbitMQ; as team lead I managed a team of 6."
+          },
+          "tags": [
+            ".NET",
+            "RabbitMQ",
+            "Angular",
+            "SQL Server"
+          ],
+          "result": {
+            "ua": "Ручне планування рейсів скорочено на 70%, помилки в документах — на 45%.",
+            "en": "Manual route planning cut by 70%, document errors by 45%."
+          }
+        },
+        {
+          "num": 6,
+          "title": "MedSchedule Cloud",
+          "industry": "healthcare",
+          "duration": {
+            "ua": "8 місяців",
+            "en": "8 months"
+          },
+          "status": "done",
+          "text": {
+            "ua": "Хмарний сервіс запису пацієнтів до клінік: багатоорендний REST API, рольова модель доступу, інтеграція з календарями. Розробив архітектуру та автоматизував CI/CD в Azure.",
+            "en": "Cloud service for booking patients into clinics: multi-tenant REST API, role-based access, calendar integrations. Designed the architecture and automated CI/CD in Azure."
+          },
+          "tags": [
+            "ASP.NET Core",
+            "Azure",
+            "PostgreSQL",
+            "Docker"
+          ],
+          "result": {
+            "ua": "Деплой від коміту до продакшену — 20 хвилин, підключення нової клініки — 1 день.",
+            "en": "Commit-to-production deploy in 20 minutes, onboarding a new clinic in 1 day."
+          }
+        },
+        {
+          "num": 7,
+          "title": "LedgerLens Analytics",
+          "industry": "fintech",
+          "duration": {
+            "ua": "2 роки",
+            "en": "2 years"
+          },
+          "status": "done",
+          "text": {
+            "ua": "Аналітична платформа для фінансової звітності: збір даних із кількох облікових систем, DWH, звіти для аудиторів. Написав вітрини даних на SQL, ETL-пайплайни на Python і сервіс експорту.",
+            "en": "Analytics platform for financial reporting: data collection from several accounting systems, a DWH and auditor reports. Built data marts in SQL, ETL pipelines in Python and an export service."
+          },
+          "tags": [
+            "SQL",
+            "Python",
+            "Airflow",
+            "ClickHouse"
+          ],
+          "result": {
+            "ua": "Підготовка квартального звіту займає 2 дні замість 2 тижнів.",
+            "en": "Quarterly report preparation takes 2 days instead of 2 weeks."
+          }
+        },
+        {
+          "num": 8,
+          "title": "PulseBank Mobile API",
+          "industry": "fintech",
+          "duration": {
+            "ua": "9 місяців",
+            "en": "9 months"
+          },
+          "status": "done",
+          "text": {
+            "ua": "API-шар для мобільного банку: перекази, шаблони платежів, сповіщення. Відповідав за архітектуру, безпеку, навантажувальне тестування та технічне лідерство команди з 5 розробників.",
+            "en": "API layer for a mobile bank: transfers, payment templates, notifications. Responsible for architecture, security, load testing and technical leadership of a team of 5 developers."
+          },
+          "tags": [
+            "ASP.NET Core",
+            "gRPC",
+            "Redis",
+            "Kubernetes"
+          ],
+          "result": {
+            "ua": "P95 відповіді — 120 мс під навантаженням 3 000 RPS.",
+            "en": "P95 response — 120 ms at 3,000 RPS load."
+          }
+        },
+        {
+          "num": 9,
+          "title": "HomeLab IoT",
+          "industry": "iot",
+          "duration": {
+            "ua": "з 2021, триває",
+            "en": "since 2021, ongoing"
+          },
+          "status": "active",
+          "text": {
+            "ua": "Особистий проєкт на ESP32 і STM32: клімат у будинку, датчики якості повітря, MQTT-шлюз і Telegram-бот для сповіщень. Прошивка на C++, сервіс на Python, база на PostgreSQL.",
+            "en": "A personal project on ESP32 and STM32: home climate, air-quality sensors, an MQTT gateway and a Telegram bot for notifications. Firmware in C++, a service in Python, a PostgreSQL database."
+          },
+          "tags": [
+            "ESP32",
+            "C++",
+            "Python",
+            "MQTT"
+          ],
+          "result": {
+            "ua": "Автоматизація клімату в квартирі та власний стенд для вивчення фізики й мікроконтролерів.",
+            "en": "Home climate automation and a personal bench for learning physics and microcontrollers."
+          }
+        }
+      ]
+    },
+    {
+      "type": "contacts",
+      "id": "contacts",
+      "nav": {
+        "ua": "Контакти",
+        "en": "Contact"
+      },
+      "kicker": {
+        "num": 4,
+        "label": {
+          "ua": "Зв’язок",
+          "en": "Contact"
+        }
+      },
+      "title": {
+        "ua": "Контакти",
+        "en": "Contact"
+      },
+      "lead": {
+        "ua": "Відкритий до консультацій, архітектурних рев’ю та цікавих проєктів. Напишіть — відповім протягом дня.",
+        "en": "Open to consulting, architecture reviews and interesting projects. Drop me a line — I usually reply within a day."
+      },
+      "action": {
+        "label": {
+          "ua": "Написати лист",
+          "en": "Send an email"
+        },
+        "channel": "email"
+      },
+      "channels": [
+        {
+          "id": "email",
+          "kind": "email",
+          "label": {
+            "ua": "Email",
+            "en": "Email"
+          },
+          "value": "dmytro@example.com"
+        },
+        {
+          "id": "phone",
+          "kind": "phone",
+          "label": {
+            "ua": "Телефон",
+            "en": "Phone"
+          },
+          "value": "+38 000 000 00 01"
+        },
+        {
+          "id": "telegram",
+          "kind": "url",
+          "label": {
+            "ua": "Telegram",
+            "en": "Telegram"
+          },
+          "value": "@dm_reznik",
+          "href": "https://t.me/example"
+        },
+        {
+          "id": "linkedin",
+          "kind": "url",
+          "label": {
+            "ua": "LinkedIn",
+            "en": "LinkedIn"
+          },
+          "value": "linkedin.com/in/dmytro-reznik",
+          "href": "https://www.linkedin.com/in/example"
+        },
+        {
+          "id": "github",
+          "kind": "url",
+          "label": {
+            "ua": "GitHub",
+            "en": "GitHub"
+          },
+          "value": "github.com/dm-reznik",
+          "href": "https://github.com/example"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "holder": {
+      "$ref": "brand.name"
+    },
+    "note": {
+      "ua": "Усі права захищено",
+      "en": "All rights reserved"
+    }
+  }
+}

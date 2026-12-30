@@ -1160,6 +1160,125 @@ img, svg, canvas { display: block; max-width: 100%; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
 
+/* ---------- collapsible collections (design token: collapsible) ---------- */
+.fold { display: block; }
+.fold > summary { list-style: none; cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::marker { content: ""; }
+.fold-mark {
+  position: relative;
+  flex: none;
+  width: .95rem;
+  height: .95rem;
+  margin-left: auto;
+  color: var(--rose);
+}
+.fold-mark::before,
+.fold-mark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: .6rem;
+  height: 1.6px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .85;
+  transition: transform .35s var(--ease), opacity .35s var(--ease);
+}
+.fold-mark::before { transform: translate(-50%, -50%) rotate(0deg); }
+.fold-mark::after { transform: translate(-50%, -50%) rotate(90deg); }
+.fold[open] > summary .fold-mark::after { transform: translate(-50%, -50%) rotate(0deg); opacity: 0; }
+
+/* skills inside the about panel: one accordion item per group */
+.stack-list--fold > li { display: block; padding: 0; }
+.stack-list--fold > li:hover { background: transparent; padding-left: 0; }
+.fold--stack > summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .62rem .1rem;
+  border-radius: 6px;
+  transition: background .3s var(--ease), padding-left .3s var(--ease);
+}
+.fold--stack > summary:hover { background: rgba(31, 74, 54, .045); padding-left: .35rem; }
+.fold--stack .stack-k { min-width: 0; }
+.fold--stack .fold-count {
+  flex: none;
+  padding: .16rem .42rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .65);
+  font: 700 .58rem/1 var(--mono);
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.fold--stack .fold-mark { width: .85rem; height: .85rem; }
+.fold--stack > .stack-v {
+  display: block;
+  padding: .08rem .15rem .78rem;
+  animation: foldIn .32s var(--ease);
+}
+
+/* projects: header stays visible, description opens on click */
+.project--fold { display: block; padding: 0; }
+.fold--project > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  align-items: start;
+  padding: 1.5rem 1.4rem 1.5rem 1.6rem;
+}
+.fold--project .project-info { min-width: 0; }
+.fold-cue {
+  display: grid;
+  justify-self: end;
+  align-self: start;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--rose);
+  transition: background .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+}
+.fold-cue .fold-mark { margin-left: 0; width: .8rem; height: .8rem; color: currentColor; }
+.fold--project > summary:hover .fold-cue { border-color: rgba(122, 31, 51, .4); background: #fff; }
+.fold--project[open] > summary .fold-cue {
+  background: linear-gradient(135deg, #90243c 0%, var(--rose) 55%, var(--rose-deep) 100%);
+  border-color: transparent;
+  color: #fff;
+}
+.fold--project > .project-body {
+  margin: 0 1.4rem 1.5rem 1.6rem;
+  padding: .9rem 0 0;
+  border-top: 1px dashed var(--line);
+  animation: foldIn .35s var(--ease);
+}
+
+@keyframes foldIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 860px) {
+  .fold--project > summary {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: 2.2rem;
+    padding: 1.7rem 1.8rem 1.7rem 1.9rem;
+  }
+  .fold--project > .project-body {
+    margin: 0 1.8rem 1.7rem calc(1.9rem + 15rem + 2.2rem);
+    padding-top: .85rem;
+  }
+}
+
+@media (min-width: 1080px) {
+  .fold--project > summary { grid-template-columns: 16rem minmax(0, 1fr); }
+  .fold--project > .project-body { margin-left: calc(1.9rem + 16rem + 2.2rem); }
+}
+
 /* ---------- print ---------- */
 @media print {
   .site-header, .progress, .hero-net, .hero-glow, .hero-ticker, .float-chip, .ring, .cta, .skip { display: none !important; }

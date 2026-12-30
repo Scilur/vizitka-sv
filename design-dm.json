@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "name": "Vizitka DM — design tokens",
+    "version": "1.0.0",
+    "role": "Оформлення шаблону index-dm.html: іконки, тона секцій, згортання колекцій, тайминги анімацій. Тексти — у content-dm.json."
+  },
+  "formatting": {
+    "numberPad": 2,
+    "toolSeparator": " · "
+  },
+  "chrome": {
+    "progressBar": true
+  },
+  "languageStorageKey": "lang",
+  "footerYear": "current",
+  "collapsible": {
+    "stack": true,
+    "projects": true
+  },
+  "sectionTone": {
+    "about": "green",
+    "services": "rose",
+    "projects": "green",
+    "contacts": "rose"
+  },
+  "statusStyles": {
+    "done": { "tone": "done", "dot": false },
+    "active": { "tone": "active", "dot": true }
+  },
+  "hero": {
+    "statusDot": true,
+    "actionVariants": ["primary", "ghost"],
+    "defaultActionVariant": "ghost",
+    "portrait": { "rings": 2 },
+    "chips": { "dot": true }
+  },
+  "images": {
+    "chip": { "src": "assets/chip.svg", "width": 46, "height": 46 }
+  },
+  "icons": {
+    "beaker": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "path", "d": "M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" },
+        { "tag": "path", "d": "M8 15h8" }
+      ]
+    },
+    "checkFrame": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "path", "d": "M4 4h16v16H4z" },
+        { "tag": "path", "d": "M8 12l3 3 5-6" }
+      ]
+    },
+    "bot": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "rect", "x": 5, "y": 8, "width": 14, "height": 11, "rx": 2 },
+        { "tag": "path", "d": "M12 4v4M9 13h.01M15 13h.01M9 16h6" }
+      ]
+    },
+    "cap": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "path", "d": "M12 3l9 5-9 5-9-5z" },
+        { "tag": "path", "d": "M7 11v5c3 2.5 7 2.5 10 0v-5" }
+      ]
+    },
+    "portrait": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.4,
+      "shapes": [
+        { "tag": "circle", "cx": 12, "cy": 8, "r": 3.6 },
+        { "tag": "path", "d": "M4.5 20.5c0-4.1 3.4-6.6 7.5-6.6s7.5 2.5 7.5 6.6" }
+      ]
+    },
+    "layers": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "path", "d": "M12 3l9 5-9 5-9-5z" },
+        { "tag": "path", "d": "M3 12.5l9 5 9-5" },
+        { "tag": "path", "d": "M3 17l9 5 9-5" }
+      ]
+    },
+    "users": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "circle", "cx": 9, "cy": 8, "r": 3 },
+        { "tag": "path", "d": "M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" },
+        { "tag": "path", "d": "M16 5.3a3 3 0 0 1 0 5.4M17.6 14.8c2 .7 3.4 2.5 3.4 5.2" }
+      ]
+    },
+    "server": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "rect", "x": 4, "y": 4, "width": 16, "height": 7, "rx": 2 },
+        { "tag": "rect", "x": 4, "y": 13, "width": 16, "height": 7, "rx": 2 },
+        { "tag": "path", "d": "M8 7.5h.01M8 16.5h.01M12 7.5h4M12 16.5h4" }
+      ]
+    },
+    "code": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "path", "d": "M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" }
+      ]
+    },
+    "database": {
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.6,
+      "shapes": [
+        { "tag": "ellipse", "cx": 12, "cy": 5, "rx": 7, "ry": 3 },
+        { "tag": "path", "d": "M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5" },
+        { "tag": "path", "d": "M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" }
+      ]
+    }
+  },
+  "motion": {
+    "header": { "scrolledAfterPx": 12 },
+    "reveal": { "threshold": 0.12, "rootMargin": "0px 0px -6% 0px" },
+    "parallax": { "maxShiftPx": 28, "factor": 0.055, "minViewportPx": 860 },
+    "ticker": { "durationSeconds": 58, "minGroups": 2, "maxGroups": 8 },
+    "spotlight": { "enabled": true },
+    "heroMesh": {
+      "maxDevicePixelRatio": 2,
+      "nodeCount": { "min": 22, "max": 76, "pxPerNode": 16 },
+      "linkDistance": { "minPx": 110, "maxPx": 170, "viewportDivisor": 8 },
+      "linkAlpha": 0.15,
+      "linkWidth": 0.7,
+      "pointerLink": { "radiusPx": 150, "alpha": 0.28, "width": 0.8 },
+      "pointerForce": { "radiusPx": 190, "strength": 0.006 },
+      "velocitySpread": 0.24,
+      "damping": 0.995,
+      "wrapMarginPx": 20,
+      "nodeRadius": { "min": 0.7, "max": 2 },
+      "nodeAlpha": { "min": 0.22, "max": 0.64 },
+      "accentRatio": 0.16,
+      "accentAlphaBonus": 0.25,
+      "frameStep": { "maxMs": 48, "defaultMs": 16 }
+    }
+  }
+}

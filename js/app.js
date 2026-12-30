@@ -4,8 +4,10 @@
 (function () {
   'use strict';
 
-  var CONTENT_URL = 'content.json';
-  var DESIGN_URL = 'design.json';
+  /* Шаблон может указать свои файлы данных: <html data-content="…" data-design="…"> */
+  var ROOT = document.documentElement;
+  var CONTENT_URL = ROOT.getAttribute('data-content') || 'content.json';
+  var DESIGN_URL = ROOT.getAttribute('data-design') || 'design.json';
 
   var state = {
     content: null,
@@ -231,9 +233,19 @@
       ? '<img class="floral-ico" src="' + esc(motif.src) + '" alt="" width="' +
         esc(motif.width) + '" height="' + esc(motif.height) + '">'
       : '';
+    var foldStack = design('collapsible.stack', false) === true;
     var groups = section.aside.groups.map(function (group) {
-      return '<li><span class="stack-k">' + esc(text(group.key)) + '</span>' +
-        '<span class="stack-v">' + toolList(group.tools) + '</span></li>';
+      if (!foldStack) {
+        return '<li><span class="stack-k">' + esc(text(group.key)) + '</span>' +
+          '<span class="stack-v">' + toolList(group.tools) + '</span></li>';
+      }
+      return '<li class="stack-group">' +
+        '<details class="fold fold--stack">' +
+          '<summary><span class="stack-k">' + esc(text(group.key)) + '</span>' +
+            '<span class="fold-count" aria-hidden="true">' + esc(group.tools.length) + '</span>' +
+            '<span class="fold-mark" aria-hidden="true"></span></summary>' +
+          '<span class="stack-v">' + toolList(group.tools) + '</span>' +
+        '</details></li>';
     }).join('');
 
     return '' +
@@ -255,7 +267,7 @@
               esc(text(section.aside.ariaLabel || state.content.meta.a11y.stackPanelLabel)) + '">' +
               '<p class="panel-title"><span class="panel-dot" aria-hidden="true"></span>' +
                 '<span>' + esc(text(section.aside.title)) + '</span></p>' +
-              '<ul class="stack-list">' + groups + '</ul>' +
+              '<ul class="stack-list' + (foldStack ? ' stack-list--fold' : '') + '">' + groups + '</ul>' +
             '</aside>' +
           '</div>' +
         '</div>' +
@@ -291,6 +303,7 @@
 
   function renderProjects(section) {
     var titleId = section.id + '-title';
+    var foldProjects = design('collapsible.projects', false) === true;
     var items = section.items.map(function (item, index) {
       var status = section.statuses[item.status] || {};
       var styles = design('statusStyles.' + item.status, {});
@@ -298,27 +311,31 @@
       var tags = item.tags.map(function (tag) {
         return '<li>' + esc(text(tag)) + '</li>';
       }).join('');
-      return '' +
-        '<li class="project' + (styles.dot === true ? ' is-current' : '') +
-          '" data-reveal style="--i:' + index + '">' +
-          '<div class="project-info">' +
-            '<span class="num" aria-hidden="true">' +
-              esc(num(item.num, numbers())) + '</span>' +
-            '<span class="tag">' + esc(text(industry)) + '</span>' +
-            '<h3>' + esc(text(item.title)) + '</h3>' +
-            '<p class="meta"><span>' + esc(text(item.duration)) + '</span>' +
-              '<span class="sep" aria-hidden="true"></span>' +
-              '<span class="status ' + esc(styles.tone || 'done') + '">' +
-                (styles.dot === true ? '<span class="dot" aria-hidden="true"></span>' : '') +
-                '<span>' + esc(text(status.label)) + '</span></span></p>' +
-          '</div>' +
-          '<div class="project-body">' +
-            '<p class="desc">' + esc(text(item.text)) + '</p>' +
-            '<ul class="chips" aria-hidden="true">' + tags + '</ul>' +
-            '<p class="result"><span class="result-label">' + esc(text(section.labels.result)) + '</span>' +
-              '<span>' + esc(text(item.result)) + '</span></p>' +
-          '</div>' +
-        '</li>';
+      var info = '<div class="project-info">' +
+          '<span class="num" aria-hidden="true">' +
+            esc(num(item.num, numbers())) + '</span>' +
+          '<span class="tag">' + esc(text(industry)) + '</span>' +
+          '<h3>' + esc(text(item.title)) + '</h3>' +
+          '<p class="meta"><span>' + esc(text(item.duration)) + '</span>' +
+            '<span class="sep" aria-hidden="true"></span>' +
+            '<span class="status ' + esc(styles.tone || 'done') + '">' +
+              (styles.dot === true ? '<span class="dot" aria-hidden="true"></span>' : '') +
+              '<span>' + esc(text(status.label)) + '</span></span></p>' +
+        '</div>';
+      var body = '<div class="project-body">' +
+          '<p class="desc">' + esc(text(item.text)) + '</p>' +
+          '<ul class="chips" aria-hidden="true">' + tags + '</ul>' +
+          '<p class="result"><span class="result-label">' + esc(text(section.labels.result)) + '</span>' +
+            '<span>' + esc(text(item.result)) + '</span></p>' +
+        '</div>';
+      var classes = 'project' + (styles.dot === true ? ' is-current' : '') + (foldProjects ? ' project--fold' : '');
+      var inner = foldProjects
+        ? '<details class="fold fold--project">' +
+            '<summary>' + info + '<span class="fold-cue" aria-hidden="true"><span class="fold-mark"></span></span></summary>' +
+            body +
+          '</details>'
+        : info + body;
+      return '<li class="' + classes + '" data-reveal style="--i:' + index + '">' + inner + '</li>';
     }).join('');
 
     return '' +
@@ -450,10 +467,11 @@
 
   function showError(detail) {
     var isServed = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+    var files = '<code>' + esc(CONTENT_URL) + '</code> і <code>' + esc(DESIGN_URL) + '</code>';
     var title = isServed ? 'Не вдалося завантажити дані сторінки' : 'Сторінка потребує локального сервера';
     var body = isServed
-      ? 'Перевірте, що <code>content.json</code> і <code>design.json</code> лежать поруч зі сторінкою і містять валідний JSON.'
-      : 'Дані лежать у <code>content.json</code> і <code>design.json</code>, а браузер не дозволяє читати файли з диска напряму. Запустіть у теці проєкту <code>python -m http.server 8000</code> і відкрийте <code>http://localhost:8000</code>.';
+      ? 'Перевірте, що ' + files + ' лежать поруч зі сторінкою і містять валідний JSON.'
+      : 'Дані лежать у ' + files + ', а браузер не дозволяє читати файли з диска напряму. Запустіть у теці проєкту <code>python -m http.server 8000</code> і відкрийте <code>http://localhost:8000</code>.';
 
     state.app.innerHTML = '' +
       '<div style="max-width:44rem;margin:12vh auto;padding:0 1.5rem;font:400 1rem/1.6 system-ui,sans-serif;color:#1f4a36">' +
