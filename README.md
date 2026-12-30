@@ -43,6 +43,7 @@ npx http-server -p 8000
 index.html     оболочка страницы: <div id="app">, meta по умолчанию, <noscript>
 index-dm.html  второй шаблон: визитка IT-архитектора (content-dm.json + design-dm.json)
 editor.html    страница-редактор content.json (открывается отдельно)
+editor-dm.html редактор второго шаблона: открывает content-dm.json и design-dm.json
 css/editor.css стили редактора (надстройка над css/style.css)
 js/editor.js   логика редактора: загрузка файла, правка на макете, скачивание JSON
 content.json   тексты и данные: meta, brand, chrome, sections, footer
@@ -123,6 +124,14 @@ assets/        SVG-ассеты (фавикон, мотив у блока о ф�
 4. Нажмите «Скачать JSON» (вверху или внизу) и замените полученным файлом `content.json` в проекте.
 
 Файл читается и сохраняется только в браузере, ничего не отправляется в сеть. Есть отмена и повтор шагов (Ctrl+Z / Ctrl+Y), скачивание по Ctrl+S и предупреждение при закрытии вкладки с несохранёнными правками.
+
+Для второго шаблона есть такой же редактор — `editor-dm.html` (<http://localhost:8000/editor-dm.html>). Он устроен так же, но по умолчанию работает с `content-dm.json`, берёт иконки, мотивы и стили из `design-dm.json` и сохраняет файл под именем `content-dm.json`. `js/editor.js` читает настройки из атрибутов `<html>`:
+
+```html
+<html lang="ru" data-content="content-dm.json" data-design="design-dm.json" data-page="index-dm.html" data-icon="assets/chip.svg">
+```
+
+Без этих атрибутов (`editor.html`) используются `content.json`, `design.json`, `index.html` и `assets/flower.svg`.
 
 ## Ветки
 
