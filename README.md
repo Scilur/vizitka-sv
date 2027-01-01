@@ -40,23 +40,25 @@ npx http-server -p 8000
 ## Структура
 
 ```
-index.html     оболочка страницы: <div id="app">, meta по умолчанию, <noscript>
+index.html     оболочка страницы: <div id="app">, meta по умолчанию, <noscript>, тема css/olena.css
 index-dm.html  второй шаблон: визитка IT-архитектора (content-dm.json + design-dm.json + css/dm.css)
-editor.html    страница-редактор content.json (открывается отдельно)
+editor.html    страница-редактор content.json (открывается отдельно; тема css/olena.css + css/editor.css + css/editor-olena.css)
 editor-dm.html редактор второго шаблона: открывает content-dm.json и design-dm.json
-css/editor.css стили редактора (надстройка над css/style.css)
+css/editor.css стили редактора (общий слой полей поверх темы страницы)
+css/editor-olena.css тема Editorial Atelier для editor.html (надстройка над css/olena.css + css/editor.css)
 css/editor-dm.css тёмная тема редактора editor-dm.html (надстройка над css/dm.css + css/editor.css)
 js/editor.js   логика редактора: загрузка файла, правка на макете, скачивание JSON
 content.json   тексты и данные: meta, brand, chrome, sections, footer
 content-dm.json  данные второго шаблона (та же схема полей, что у content.json)
 design.json    оформление: иконки, тона секций, стили статусов, тайминги анимаций
 design-dm.json оформление второго шаблона: иконки, мотив, флаги collapsible, цвета частиц
+css/olena.css  тема Editorial Atelier (тёмно-зелёный + тёмно-бордовый): подключена в index.html и editor.html
 css/dm.css     отдельная тёмная тема второго шаблона (подключена только в index-dm.html)
 js/app.js      рендерер: загрузка JSON, локализация, сборка секций
 js/main.js     интерактив: шапка, reveal, тикер, canvas-сетка, parallax
-css/style.css  стили
+css/style.css  исходные светлые стили (больше не подключены: editor.html перешёл на css/olena.css + css/editor-olena.css)
 assets/        SVG-ассеты (фавикон, мотив у блока о флористике, chip.svg для index-dm.html)
-assets/fonts/  локальные шрифты index-dm.html (Space Grotesk, Manrope, Inter, JetBrains Mono)
+assets/fonts/  локальные шрифты шаблонов (Playfair Display, Source Serif 4, JetBrains Mono, Space Grotesk, Manrope, Inter)
 ```
 
 ## Как править контент
@@ -88,6 +90,25 @@ assets/fonts/  локальные шрифты index-dm.html (Space Grotesk, Man
 2. В консоли браузера нет ошибок.
 3. Переключение UA/EN меняет весь текст, включая тикер, подписи и футер; выбор сохраняется после перезагрузки.
 
+## Оформление index.html: Editorial Atelier
+
+Первый шаблон оформлен собственной темой `css/olena.css` (подключена в `index.html` и в `editor.html`, где поверх неё идут `css/editor.css` и слой `css/editor-olena.css`; `css/style.css` больше не подключена ни к одной странице). Основные цвета палитры — тёмно-зелёный и тёмно-бордовый; между ними чередуются тёплые бумажные секции и тёмные винные полосы.
+
+| Роль | Цвет |
+|------|------|
+| Тёмно-зелёный (тени, панели, фон hero, подвал) | `#06170F` · `#0A2017` · `#1F4A36` · `#2F7A56` |
+| Тёмно-бордовый (полосы услуг и контактов, акценты) | `#240810` · `#350C17` · `#5D1526` · `#7A1F33` · `#9B314A` |
+| Бумага и чернила | `#F4EFE4` · `#F7F3EA` · текст `#13251C` / `#526156` |
+| Текст и линии на тёмном | `#F4EEE2` · `#D6DDD0` · blush `#E0B4BF` |
+
+Типографика: заголовки — Playfair Display (700–800), основной текст — Source Serif 4, микроподписи, пути и тикер — JetBrains Mono. Шрифты лежат локально в `assets/fonts` (variable woff2, latin + cyrillic).
+
+Ритм страницы: тёмно-зелёный hero с частицами и бегущей строкой → бумажный «О себе» с буквицей и тёмно-зелёной панелью стека → тёмно-бордовые «Услуги» со стеклянными карточками и spotlight → бумажные «Проекты» (редакционный реестр, текущий кейс подсвечен зелёным) → тёмно-бордовые «Контакты» → почти чёрный зелёный подвал. Шапка «хамелеон»: бумажная над светлыми секциями и тёмное винное стекло над бордовыми полосами (js/main.js берёт тон из `data-tone` секции). Буквица, сноски-звёздочки, курсорные подсказки и тени — по editorial-сетке.
+
+Цвета частиц hero заданы явно в `design.json` → `motion.heroMesh.colors` (`link`, `pointerLink`, `accentNode`, `node`, RGB через запятую); `js/main.js` читает их и для `index-dm.html`, и для `index.html`. При `prefers-reduced-motion` сетка скрыта, ticker и reveal отключены, контент сразу виден.
+
+Цвет `meta.seo.themeColor` в `content.json` — `#0a2017`; в `index.html` также `meta name="color-scheme" content="light"`.
+
 ## Второй шаблон: index-dm.html
 
 `index-dm.html` — отдельная страница-визитка для IT-специалиста (архитектор / tech lead / team lead, 20+ лет опыта, C#, JavaScript, SQL, Python). Оболочка та же, что у `index.html`, но файлы данных свои: страница указывает их атрибутами на `<html>`:
@@ -102,7 +123,7 @@ assets/fonts/  локальные шрифты index-dm.html (Space Grotesk, Man
 
 ### Оформление: Neural Architect
 
-Второй шаблон оформлен отдельной темой `css/dm.css` — тёмная navy-палитра, архитектурная сетка, тонкие циановые линии. `index.html` и оба редактора по-прежнему используют `css/style.css`, поэтому их вид не меняется.
+Второй шаблон оформлен отдельной темой `css/dm.css` — тёмная navy-палитра, архитектурная сетка, тонкие циановые линии. `index.html` и `editor.html` оформлены темой `css/olena.css` (в редакторе поверх неё — `css/editor.css` и слой `css/editor-olena.css`), а `editor-dm.html` — `css/dm.css` + `css/editor.css` + `css/editor-dm.css`; `index-dm.html` и `editor-dm.html` от слоя `editor-olena.css` не зависят, их вид не меняется.
 
 Палитра из `css/dm.css`:
 
@@ -122,9 +143,9 @@ assets/fonts/  локальные шрифты index-dm.html (Space Grotesk, Man
 
 Тона секций: `sectionTone.green` → циановый акцент, `sectionTone.rose` → фиолетовый. Кнопки, чипы, статусы, шапка и фокус-обводка берут акцент из этих тонов.
 
-Анимация частиц в hero настраивается в `design-dm.json` → `motion.heroMesh` — в том числе необязательные цвета `colors.link`, `colors.pointerLink`, `colors.accentNode`, `colors.node` (RGB через запятую). Если их нет (как в `design.json`), `js/main.js` использует прежнюю палитру.
+Анимация частиц в hero настраивается в `design-dm.json` → `motion.heroMesh` — в том числе необязательные цвета `colors.link`, `colors.pointerLink`, `colors.accentNode`, `colors.node` (RGB через запятую). Если токенов нет, `js/main.js` использует прежнюю палитру; в обоих `design*.json` они заданы явно.
 
-Редактор `editor-dm.html` оформлен в той же тёмной теме: подключает `css/dm.css` + `css/editor.css` и слой переопределений `css/editor-dm.css` (палитра, шрифты, поля, кнопки, панели, тост). `css/editor.css` остаётся общим: `editor-dm.css` только переназначает старые переменные на токены `dm.css` и точечно красит элементы. `editor.html` по-прежнему светлый (`css/style.css` + `css/editor.css`).
+Редактор `editor-dm.html` оформлен в той же тёмной теме: подключает `css/dm.css` + `css/editor.css` и слой переопределений `css/editor-dm.css` (палитра, шрифты, поля, кнопки, панели, тост). `css/editor.css` остаётся общим: `editor-dm.css` только переназначает старые переменные на токены `dm.css` и точечно красит элементы. `editor.html` оформлен в теме Editorial Atelier (`css/olena.css` + `css/editor.css` + `css/editor-olena.css`) и `css/editor-dm.css` не загружает.
 
 Особенности наполнения:
 
@@ -153,6 +174,8 @@ assets/fonts/  локальные шрифты index-dm.html (Space Grotesk, Man
 4. Нажмите «Скачать JSON» (вверху или внизу) и замените полученным файлом `content.json` в проекте.
 
 Файл читается и сохраняется только в браузере, ничего не отправляется в сеть. Есть отмена и повтор шагов (Ctrl+Z / Ctrl+Y), скачивание по Ctrl+S и предупреждение при закрытии вкладки с несохранёнными правками.
+
+Оформление `editor.html` повторяет тему `index.html` (Editorial Atelier): `css/olena.css` (база визитки) + `css/editor.css` (общие поля редактора) + `css/editor-olena.css` (слой темы: переназначает старые переменные на токены палитры и перекрашивает панель, кнопки, тёмные секции услуг и контактов, тост и шапку-превью). `css/editor.css` остаётся общим для обоих редакторов и не меняется; `css/style.css` к `editor.html` больше не подключена.
 
 Для второго шаблона есть такой же редактор — `editor-dm.html` (<http://localhost:8000/editor-dm.html>). Он устроен так же, но по умолчанию работает с `content-dm.json`, берёт иконки, мотивы и стили из `design-dm.json`, сохраняет файл под именем `content-dm.json` и оформлен в тёмной теме `index-dm.html` (`css/dm.css` + `css/editor.css` + `css/editor-dm.css`). `js/editor.js` читает настройки из атрибутов `<html>`:
 

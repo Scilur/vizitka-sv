@@ -96,6 +96,7 @@
       "nodeAlpha": { "min": 0.22, "max": 0.64 },
       "accentRatio": 0.16,
       "accentAlphaBonus": 0.25,
+      "colors": { "link": "224, 180, 191", "pointerLink": "168, 205, 183", "accentNode": "196, 98, 122", "node": "244, 238, 226" },
       "frameStep": { "maxMs": 48, "defaultMs": 16 }
     }
   }
